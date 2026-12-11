@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
 
-type StatTone = "primary" | "gold" | "success" | "info" | "error";
+type StatTone =
+  | "primary"
+  | "gold"
+  | "success"
+  | "info"
+  | "error"
+  | "warning";
 
 const iconToneClasses: Record<StatTone, string> = {
   primary: "bg-primary/8 text-primary dark:bg-secondary/12 dark:text-secondary",
@@ -10,6 +16,7 @@ const iconToneClasses: Record<StatTone, string> = {
   success: "bg-success-soft text-success",
   info: "bg-info-soft text-info",
   error: "bg-error-soft text-error",
+  warning: "bg-warning-soft text-warning",
 };
 
 export function StatCard({
