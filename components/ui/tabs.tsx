@@ -84,7 +84,7 @@ export function Tabs({
                 <span
                   className={cn(
                     "numeric rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none",
-                    selected ? "bg-primary/10 text-primary dark:bg-secondary/15 dark:text-secondary" : "bg-surface-muted text-muted-foreground",
+                    selected ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted-foreground",
                   )}
                 >
                   {item.count}

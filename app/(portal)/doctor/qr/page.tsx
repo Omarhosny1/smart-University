@@ -53,13 +53,12 @@ function buildMatrix(seed: string, size = 25) {
 function QrCode({ value }: { value: string }) {
   const matrix = useMemo(() => buildMatrix(value), [value]);
   return (
-    <div className="rounded-2xl bg-white p-3 shadow-sm">
+    <div className="rounded-2xl bg-white p-3 text-foreground shadow-sm">
       <svg viewBox="0 0 25 25" className="h-52 w-52" role="img" aria-label={value} shapeRendering="crispEdges">
-        <rect width="25" height="25" fill="#ffffff" />
         {matrix.map((row, rowIndex) =>
           row.map((cell, colIndex) =>
             cell ? (
-              <rect key={`${rowIndex}-${colIndex}`} x={colIndex} y={rowIndex} width="1" height="1" fill="#0f1b2d" />
+              <rect key={`${rowIndex}-${colIndex}`} x={colIndex} y={rowIndex} width="1" height="1" fill="currentColor" />
             ) : null,
           ),
         )}

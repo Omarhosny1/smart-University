@@ -13,7 +13,7 @@ export type BadgeTone =
 
 const toneClasses: Record<BadgeTone, string> = {
   neutral: "border-border bg-surface-muted text-muted-foreground",
-  primary: "border-primary/15 bg-primary/8 text-primary dark:border-secondary/25 dark:bg-secondary/10 dark:text-secondary",
+  primary: "border-primary/15 bg-primary/8 text-primary",
   success: "border-success/25 bg-success-soft text-success",
   warning: "border-warning/30 bg-warning-soft text-warning",
   error: "border-error/25 bg-error-soft text-error",
@@ -24,7 +24,7 @@ const toneClasses: Record<BadgeTone, string> = {
 
 const dotClasses: Record<BadgeTone, string> = {
   neutral: "bg-muted-foreground",
-  primary: "bg-primary dark:bg-secondary",
+  primary: "bg-primary",
   success: "bg-success",
   warning: "bg-warning",
   error: "bg-error",

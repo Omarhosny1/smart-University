@@ -101,11 +101,10 @@ export default function MidtermsPage() {
             <LineChart
               labels={rows.map((row) => row.code)}
               series={[
-                { name: "You", values: rows.map((row) => row.score ?? 0), color: "var(--secondary)" },
+                { name: "You", values: rows.map((row) => row.score ?? 0) },
                 {
                   name: "Class average",
                   values: [74, 71, 76, 69],
-                  color: "var(--gold)",
                 },
               ]}
               height={220}

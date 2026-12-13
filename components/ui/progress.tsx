@@ -62,7 +62,6 @@ export function ProgressRing({
   value,
   size = 132,
   stroke = 10,
-  tone = "primary",
   label,
   sublabel,
   className,
@@ -79,20 +78,7 @@ export function ProgressRing({
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const dash = (clamped / 100) * circumference;
-  const strokeColor =
-    tone === "success"
-      ? "var(--success)"
-      : tone === "warning"
-        ? "var(--warning)"
-        : tone === "error"
-          ? "var(--error)"
-          : tone === "info"
-            ? "var(--info)"
-            : tone === "gold"
-              ? "var(--gold)"
-              : tone === "secondary"
-                ? "var(--secondary)"
-                : "var(--primary)";
+  const strokeColor = "currentColor";
 
   return (
     <div
@@ -107,8 +93,9 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--surface-3)"
+          stroke="currentColor"
           strokeWidth={stroke}
+          opacity={0.15}
         />
         <circle
           cx={size / 2}

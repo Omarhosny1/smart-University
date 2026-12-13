@@ -217,7 +217,6 @@ export default function DoctorCourseDetailPage({ params }: { params: Promise<{ i
                 labels={distribution.map((item) => item.label)}
                 values={distribution.map((item) => item.value)}
                 height={180}
-                colors={["var(--success)", "var(--secondary)", "var(--secondary)", "var(--warning)", "var(--error)"]}
               />
             </CardContent>
           </Card>

@@ -64,7 +64,7 @@ export default function ResetPasswordPage() {
           </div>
         ) : (
           <>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.06] text-primary dark:border-secondary/25 dark:bg-secondary/10 dark:text-secondary">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.06] text-primary">
               <Icon name="lock" size={20} />
             </span>
             <h1 className="mt-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">

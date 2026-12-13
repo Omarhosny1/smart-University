@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,12 +41,8 @@ export default function LoginPage() {
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: { email?: string; password?: string } = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = t("auth.invalidEmail");
-    }
-    if (!password) {
-      next.password = t("auth.requiredField");
-    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t("auth.invalidEmail");
+    if (!password) next.password = t("auth.requiredField");
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -56,57 +52,62 @@ export default function LoginPage() {
       toast({
         variant: "success",
         title: t("auth.welcome"),
-        description: `${t(roleLabelKey[selectedRole])} · ${t(roleProfiles[selectedRole].portalKey)}`,
+        description: `${t(roleLabelKey[selectedRole])} • ${t(roleProfiles[selectedRole].portalKey)}`,
       });
       router.push(roleHome[selectedRole]);
-    }, 550);
+    }, 450);
   };
 
   return (
     <AuthShell>
-      <div className="mb-6">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-7">
+        <span
+          className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-gold"
+          aria-hidden="true"
+        />
+
         <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-          {t("app.tagline")}
+          {t("auth.demoAccess")}
         </div>
-        <h1 className="mt-2 text-[26px] font-semibold tracking-tight text-foreground sm:text-[28px]">
+        <h1 className="mt-2 font-display text-[26px] font-medium leading-tight tracking-tight text-foreground">
           {t("auth.welcome")}
         </h1>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {t("auth.welcomeDesc")}
         </p>
-      </div>
 
-      <div className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          {t("auth.accessAs")}
-        </p>
-        <div role="radiogroup" aria-label={t("auth.accessAs")} className="mt-2 grid grid-cols-3 gap-2">
-          {roleOptions.map((option) => {
-            const selected = option.role === selectedRole;
-            return (
-              <button
-                key={option.role}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => chooseRole(option.role)}
-                className={cn(
-                  "flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center transition-colors duration-150",
-                  selected
-                    ? "border-primary/30 bg-primary/[0.06] text-primary shadow-xs dark:border-secondary/40 dark:bg-secondary/10 dark:text-secondary"
-                    : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:bg-surface-muted/60",
-                )}
-              >
-                <Icon name={option.icon} size={18} />
-                <span className="text-[11px] font-medium leading-tight">{t(option.labelKey)}</span>
-              </button>
-            );
-          })}
+        <div className="mt-6">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            {t("auth.accessAs")}
+          </p>
+          <div role="radiogroup" aria-label={t("auth.accessAs")} className="mt-2 grid grid-cols-3 gap-2">
+            {roleOptions.map((option) => {
+              const selected = option.role === selectedRole;
+              return (
+                <button
+                  key={option.role}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => chooseRole(option.role)}
+                  className={cn(
+                    "flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center text-[11px] font-medium leading-tight transition-colors duration-150",
+                    selected
+                      ? "border-primary/40 bg-primary/[0.06] text-primary shadow-xs ring-1 ring-primary/15"
+                      : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:bg-surface-muted/60",
+                  )}
+                >
+                  <Icon name={option.icon} size={18} />
+                  <span>{t(option.labelKey)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
+            {t("auth.demoCredentials")}
+          </p>
         </div>
-        <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">
-          {t("auth.demoCredentials")}
-        </p>
 
         <form className="mt-5 space-y-4" onSubmit={submit} noValidate>
           <Field label={t("auth.email")} htmlFor="login-email" error={errors.email} required>
@@ -193,15 +194,12 @@ export default function LoginPage() {
             {submitting ? t("auth.signingIn") : t("auth.signIn")}
           </Button>
         </form>
-      </div>
 
-      <div className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground">
-        <Icon name="shield" size={12} className="text-success" />
-        {t("auth.secureNote")}
+        <div className="mt-5 flex items-center justify-center gap-1.5 border-t border-border pt-4 text-[10px] text-muted-foreground">
+          <Icon name="shield" size={12} className="text-success" />
+          {t("auth.secureNote")}
+        </div>
       </div>
-      <p className="mt-3 text-balance text-center text-[10px] leading-relaxed text-muted-foreground/70">
-        {t("auth.demoNote")}
-      </p>
     </AuthShell>
   );
 }

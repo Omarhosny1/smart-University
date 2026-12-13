@@ -137,7 +137,7 @@ export function DataTable<T>({
           <table className="w-full min-w-[640px] border-collapse text-sm">
             {caption ? <caption className="sr-only">{caption}</caption> : null}
             <thead>
-              <tr className="border-b border-border bg-surface-muted/60">
+              <tr className="border-b border-border">
                 {columns.map((column) => {
                   const isSorted = sort?.key === column.key;
                   return (
@@ -190,7 +190,7 @@ export function DataTable<T>({
                   key={getRowKey(row)}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
                   className={cn(
-                    "border-b border-border/70 last:border-0 transition-colors hover:bg-surface-muted/60",
+                    "border-b border-border last:border-0 transition-colors hover:bg-surface-muted",
                     onRowClick && "cursor-pointer",
                   )}
                 >
@@ -198,7 +198,7 @@ export function DataTable<T>({
                     <td
                       key={column.key}
                       className={cn(
-                        "px-4 align-middle text-foreground",
+                        "px-4 align-middle ",
                         dense ? "py-2.5" : "py-3.5",
                         column.align === "center" && "text-center",
                         column.align === "end" && "text-end",

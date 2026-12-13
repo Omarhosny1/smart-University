@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Input } from "@/components/ui/input";
@@ -22,9 +22,10 @@ export function CommandPalette({
   const router = useRouter();
   const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    if (open) setQuery("");
-  }, [open]);
+  const handleOpenChange = (next: boolean) => {
+    if (!next) setQuery("");
+    onOpenChange(next);
+  };
 
   const entries = useMemo(
     () =>
@@ -50,14 +51,14 @@ export function CommandPalette({
   }, [entries, query]);
 
   const go = (href: string) => {
-    onOpenChange(false);
+    handleOpenChange(false);
     router.push(href);
   };
 
   return (
     <Modal
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
       title={t("topbar.commandTitle")}
       description={`${t(roleProfiles[role].portalKey)} · ${t("topbar.term")}`}
       size="md"
@@ -85,7 +86,7 @@ export function CommandPalette({
                   type="button"
                   onClick={() => go(entry.href)}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-start transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none",
+                    "flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-start transition-colors hover:bg-surface-muted focus-visible:outline-none",
                   )}
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground">

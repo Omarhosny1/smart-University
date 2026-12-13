@@ -85,7 +85,7 @@ export default function SurveysPage() {
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
                 filter === item
-                  ? "border-primary bg-primary text-white dark:border-secondary dark:bg-secondary dark:text-[#0b1420]"
+                  ? "border-primary bg-primary text-on-primary"
                   : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground",
               )}
               aria-pressed={filter === item}
@@ -230,17 +230,17 @@ export default function SurveysPage() {
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-start text-xs transition-colors",
                       checked
-                        ? "border-primary bg-primary/[0.06] text-foreground dark:border-secondary dark:bg-secondary/10"
+                        ? "border-primary bg-primary/[0.06] text-foreground"
                         : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground",
                     )}
                   >
                     <span
                       className={cn(
                         "flex h-4 w-4 items-center justify-center rounded-full border",
-                        checked ? "border-primary dark:border-secondary" : "border-border-strong",
+                        checked ? "border-primary" : "border-border-strong",
                       )}
                     >
-                      {checked ? <span className="h-2 w-2 rounded-full bg-primary dark:bg-secondary" /> : null}
+                      {checked ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
                     </span>
                     {t(label)}
                   </button>

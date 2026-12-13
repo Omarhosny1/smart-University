@@ -81,10 +81,9 @@ export default function AdminAnalyticsPage() {
           </CardHeader>
           <CardContent>
             <DonutChart
-              segments={roleDistribution.map((item, index) => ({
+              segments={roleDistribution.map((item) => ({
                 label: item.label,
                 value: item.value,
-                color: ["var(--secondary)", "var(--gold)", "var(--success)", "var(--info)"][index],
               }))}
               centerValue={totalUsers.toLocaleString("en-US")}
               centerLabel={t("ui.totalUsers")}
@@ -107,7 +106,6 @@ export default function AdminAnalyticsPage() {
               labels={platformActivity.map((item) => item.label)}
               values={platformActivity.map((item) => item.value)}
               height={220}
-              colors={platformActivity.map((_, index) => (index >= 4 ? "var(--gold)" : "var(--secondary)"))}
             />
           </CardContent>
         </Card>
@@ -124,13 +122,6 @@ export default function AdminAnalyticsPage() {
               labels={gradeDistribution.map((item) => item.label)}
               values={gradeDistribution.map((item) => item.value)}
               height={220}
-              colors={gradeDistribution.map((item) =>
-                ["A", "A-", "B+"].includes(item.label)
-                  ? "var(--success)"
-                  : ["B", "B-", "C+"].includes(item.label)
-                    ? "var(--secondary)"
-                    : "var(--warning)",
-              )}
             />
           </CardContent>
         </Card>

@@ -76,7 +76,7 @@ export default function NotificationsPage() {
               onClick={() => setTab(item)}
               className={cn(
                 "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                tab === item ? "bg-primary text-white dark:bg-secondary dark:text-[#0b1420]" : "text-muted-foreground hover:text-foreground",
+                tab === item ? "bg-primary text-on-primary" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {item === "all" ? t("common.all") : t("common.unread")}
@@ -133,11 +133,11 @@ export default function NotificationsPage() {
                   "relative flex w-full items-start gap-3.5 rounded-card border p-4 text-start shadow-card transition-[border-color,background-color]",
                   item.read
                     ? "border-border bg-surface hover:border-border-strong"
-                    : "border-primary/20 bg-primary/[0.035] hover:border-primary/40 dark:border-secondary/25 dark:bg-secondary/[0.06]",
+                    : "border-primary/20 bg-primary/[0.035] hover:border-primary/40",
                 )}
               >
                 {!item.read ? (
-                  <span className="absolute end-4 top-4 h-2 w-2 rounded-full bg-primary dark:bg-secondary" aria-label={t("common.unread")} />
+                  <span className="absolute end-4 top-4 h-2 w-2 rounded-full bg-primary" aria-label={t("common.unread")} />
                 ) : null}
                 <span
                   className={cn(
@@ -150,7 +150,7 @@ export default function NotificationsPage() {
                           ? "bg-info-soft text-info"
                           : meta.tone === "gold"
                             ? "bg-accent-soft text-accent-strong"
-                            : "bg-primary/8 text-primary dark:bg-secondary/12 dark:text-secondary",
+                            : "bg-primary/8 text-primary",
                   )}
                 >
                   <Icon name={meta.icon} size={16} />

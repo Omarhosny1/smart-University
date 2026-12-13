@@ -44,7 +44,7 @@ export function Field({
 }
 
 const fieldBase =
-  "w-full rounded-lg border border-border-strong bg-surface px-3 text-sm text-foreground shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/70 hover:border-muted-foreground/40 focus:border-secondary focus:ring-2 focus:ring-secondary/20 disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-lg border border-border bg-surface px-3 text-sm text-foreground shadow-xs outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/25 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Input({
   className,
@@ -56,7 +56,7 @@ export function Input({
       className={cn(
         fieldBase,
         "h-10",
-        invalid && "border-error focus:border-error focus:ring-error/20",
+        invalid && "border-error focus:border-error focus:ring-error/25",
         className,
       )}
       aria-invalid={invalid || undefined}
@@ -75,7 +75,7 @@ export function Textarea({
       className={cn(
         fieldBase,
         "min-h-24 resize-y py-2.5 leading-relaxed",
-        invalid && "border-error focus:border-error focus:ring-error/20",
+        invalid && "border-error focus:border-error focus:ring-error/25",
         className,
       )}
       aria-invalid={invalid || undefined}
@@ -156,7 +156,7 @@ export function Checkbox({
       <input
         type="checkbox"
         id={id}
-        className="h-4 w-4 cursor-pointer rounded border-border-strong accent-[var(--secondary)]"
+        className="h-4 w-4 cursor-pointer rounded accent-secondary"
         {...props}
       />
       {label ? <span>{label}</span> : null}

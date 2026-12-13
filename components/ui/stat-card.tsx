@@ -11,7 +11,7 @@ type StatTone =
   | "warning";
 
 const iconToneClasses: Record<StatTone, string> = {
-  primary: "bg-primary/8 text-primary dark:bg-secondary/12 dark:text-secondary",
+  primary: "bg-primary/8 text-primary",
   gold: "bg-accent-soft text-accent-strong",
   success: "bg-success-soft text-success",
   info: "bg-info-soft text-info",

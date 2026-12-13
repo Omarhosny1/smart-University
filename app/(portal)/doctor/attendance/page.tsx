@@ -6,7 +6,7 @@ import { useToast } from "@/components/providers/toast-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Modal } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Icon } from "@/components/ui/icon";
@@ -246,10 +246,10 @@ export default function AttendanceManagementPage() {
                         "rounded-md border px-2 py-1 text-[9px] font-medium transition-colors",
                         marks[student.id] === mark
                           ? mark === "present"
-                            ? "border-success bg-success text-white"
+                            ? "border-success bg-success text-on-success"
                             : mark === "late"
-                              ? "border-warning bg-warning text-white"
-                              : "border-error bg-error text-white"
+                              ? "border-warning bg-warning text-on-warning"
+                              : "border-error bg-error text-on-error"
                           : "border-border text-muted-foreground hover:bg-surface-muted",
                       )}
                     >

@@ -226,12 +226,12 @@ export default function DoctorVideoAssignmentsPage() {
       >
         {selected ? (
           <div className="space-y-4">
-            <div className="flex aspect-video items-center justify-center rounded-lg border border-border bg-[#0b1420] text-white">
+            <div className="flex aspect-video items-center justify-center rounded-lg border border-border bg-surface-muted text-foreground">
               <div className="text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white/10">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Icon name="play" size={22} />
                 </span>
-                <p className="mt-2 text-[11px] text-white/70">
+                <p className="mt-2 text-[11px] text-muted-foreground">
                   {selected.duration} Â· {selected.submitted}
                 </p>
               </div>

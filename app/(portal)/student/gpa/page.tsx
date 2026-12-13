@@ -17,17 +17,14 @@ export default function GpaPage() {
     {
       label: "A / A-",
       value: courseResults.filter((row) => row.letter.startsWith("A")).length,
-      color: "var(--success)",
     },
     {
       label: "B+ / B / B-",
       value: courseResults.filter((row) => row.letter.startsWith("B")).length,
-      color: "var(--secondary)",
     },
     {
       label: "C+ / C",
       value: courseResults.filter((row) => row.letter.startsWith("C")).length,
-      color: "var(--warning)",
     },
   ];
 
@@ -112,7 +109,7 @@ export default function GpaPage() {
           <CardContent>
             <LineChart
               labels={gpaHistory.map((item) => item.term.replace("20", "'"))}
-              series={[{ name: "GPA", values: gpaHistory.map((item) => item.gpa), color: "var(--secondary)" }]}
+              series={[{ name: "GPA", values: gpaHistory.map((item) => item.gpa) }]}
               height={200}
               yMax={4}
             />
@@ -131,7 +128,6 @@ export default function GpaPage() {
               labels={gpaHistory.map((item) => item.term.replace("20", "'"))}
               values={gpaHistory.map((item) => item.credits)}
               height={180}
-              colors={gpaHistory.map((item) => (item.term === "Fall 2026" ? "var(--gold)" : "var(--secondary)"))}
             />
           </CardContent>
         </Card>

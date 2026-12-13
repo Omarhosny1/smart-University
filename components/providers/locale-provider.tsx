@@ -39,6 +39,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       stored = null;
     }
     const initial: Locale = stored === "ar" ? "ar" : "en";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate persisted locale after mount to avoid SSR mismatch.
     setLocaleState(initial);
     applyLocale(initial);
   }, []);

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +13,6 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Tabs } from "@/components/ui/tabs";
 import { doctorCourses } from "@/lib/mock-data";
 import { roleProfiles } from "@/lib/nav";
-import { cn } from "@/lib/cn";
 
 const profile = {
   name: roleProfiles.doctor.name,
@@ -30,7 +28,6 @@ const profile = {
 
 export default function DoctorProfilePage() {
   const { t, locale, setLocale } = useLocale();
-  const { theme, setTheme } = useTheme();
   const { toast } = useToast();
   const [twoFactor, setTwoFactor] = useState(true);
   const [emailAlerts, setEmailAlerts] = useState(true);
@@ -64,7 +61,7 @@ export default function DoctorProfilePage() {
             <CardContent className="flex flex-col items-center p-6 text-center">
               <div className="relative">
                 <Avatar name={profile.name} size="xl" className="h-20 w-20 text-2xl" />
-                <span className="absolute -bottom-1 -end-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-success text-white">
+                <span className="absolute -bottom-1 -end-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-success text-on-success">
                   <Icon name="check" size={13} />
                 </span>
               </div>
@@ -260,38 +257,6 @@ export default function DoctorProfilePage() {
                 label: t("common.preferences"),
                 content: (
                   <div className="space-y-5">
-                    <div>
-                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                        {t("ui.appearance")}
-                      </p>
-                      <div className="grid grid-cols-2 gap-3">
-                        {(["light", "dark"] as const).map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => setTheme(value)}
-                            className={cn(
-                              "flex items-center gap-3 rounded-xl border p-3.5 text-start transition-colors",
-                              theme === value
-                                ? "border-primary bg-primary/[0.05] dark:border-secondary dark:bg-secondary/10"
-                                : "border-border hover:border-border-strong",
-                            )}
-                          >
-                            <span
-                              className={cn(
-                                "flex h-9 w-9 items-center justify-center rounded-lg",
-                                value === "light" ? "bg-[#f5f7fa] text-[#1e3a5f]" : "bg-[#0b1420] text-[#d7a94f]",
-                              )}
-                            >
-                              <Icon name={value === "light" ? "sun" : "moon"} size={16} />
-                            </span>
-                            <span className="text-[11px] font-medium text-foreground">
-                              {value === "light" ? t("common.light") : t("common.dark")}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                     <div>
                       <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                         {t("common.language")}

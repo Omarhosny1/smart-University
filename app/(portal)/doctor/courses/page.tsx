@@ -98,7 +98,7 @@ export default function DoctorCoursesPage() {
                     {course.semester} Â· {course.credits} {t("common.credits").toLowerCase()}
                   </p>
                 </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-muted text-muted-foreground transition-colors group-hover:bg-secondary group-hover:text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface-muted text-muted-foreground transition-colors group-hover:bg-secondary group-hover:text-on-secondary">
                   <Icon name="arrow-up-right" size={15} />
                 </span>
               </div>

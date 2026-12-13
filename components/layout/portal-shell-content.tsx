@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -29,10 +29,12 @@ export function PortalShellContent({
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate stored role after mount to avoid SSR mismatch.
     setStoredRoleState(getStoredRole());
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close transient overlays when the route changes.
     setMobileOpen(false);
     setCommandOpen(false);
   }, [pathname]);
@@ -155,7 +157,7 @@ export function PortalShellContent({
                       <Icon name="eye" size={17} className="mt-0.5 shrink-0 text-warning" />
                       <div>
                         <p className="text-xs font-semibold text-warning">
-                          {t("workspace.previewTitle")} · {t(profile.portalKey)}
+                          {t("workspace.previewTitle")} • {t(profile.portalKey)}
                         </p>
                         <p className="mt-0.5 text-[11px] leading-relaxed text-foreground/75">
                           {t("workspace.previewDesc")}

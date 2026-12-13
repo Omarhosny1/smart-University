@@ -19,7 +19,7 @@ const hourHeight = 64;
 const typeStyles = {
   lecture: {
     card: "border-primary/20 bg-primary/[0.07] hover:border-primary/40",
-    text: "text-primary dark:text-secondary",
+    text: "text-primary",
   },
   section: {
     card: "border-info/25 bg-info-soft hover:border-info/45",
@@ -252,7 +252,7 @@ export default function SchedulePage() {
                   className={cn(
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
                     entry.type === "lecture"
-                      ? "bg-primary/10 text-primary dark:bg-secondary/10 dark:text-secondary"
+                      ? "bg-primary/10 text-primary"
                       : entry.type === "section"
                         ? "bg-info-soft text-info"
                         : "bg-accent-soft text-accent-strong",
@@ -291,7 +291,7 @@ function ScheduleStat({
 }) {
   return (
     <div className="flex items-center gap-3 rounded-card border border-border bg-surface p-4 shadow-card">
-      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/8 text-primary dark:bg-secondary/12 dark:text-secondary">
+      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/8 text-primary">
         <Icon name={icon} size={16} />
       </span>
       <div>

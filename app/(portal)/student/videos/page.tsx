@@ -94,7 +94,7 @@ export default function VideosPage() {
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
                 filter === item
-                  ? "border-primary bg-primary text-white dark:border-secondary dark:bg-secondary dark:text-[#0b1420]"
+                  ? "border-primary bg-primary text-on-primary"
                   : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground",
               )}
               aria-pressed={filter === item}

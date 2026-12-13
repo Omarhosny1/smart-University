@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
 
@@ -12,7 +12,7 @@ export function BrandMark({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-gradient-to-br from-[#25466f] to-[#0e2038] text-white shadow-sm ring-1 ring-white/20",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-gradient-to-br from-primary to-sidebar-deep text-white shadow-sm ring-1 ring-white/20",
         className,
       )}
       style={{ width: size, height: size }}

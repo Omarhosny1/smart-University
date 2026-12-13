@@ -1,19 +1,17 @@
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
+﻿@import "tailwindcss";
 
 :root {
-  --ui-font: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --ui-font: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
   --display-font: "Newsreader", "IBM Plex Sans Arabic", Georgia, "Times New Roman", serif;
 
-  --bg: #f5f7fa;
+  --bg: #f5f7fb;
   --surface: #ffffff;
-  --surface-2: #f0f4f9;
-  --surface-3: #e7edf5;
-  --text: #0f1b2d;
-  --text-muted: #4c5c73;
-  --border: #dbe3ee;
-  --border-strong: #c2cfdf;
+  --surface-2: #eef2f8;
+  --surface-3: #e2e9f3;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #d7e0ec;
+  --border-strong: #b9c8da;
   --primary: #1e3a5f;
   --primary-hover: #16304f;
   --on-primary: #ffffff;
@@ -25,12 +23,16 @@
   --accent-soft: #fbf3e2;
   --success: #047857;
   --success-soft: #e7f7ef;
-  --warning: #b45309;
+  --warning: #a14e07;
   --warning-soft: #fdf1df;
   --error: #b91c1c;
   --error-soft: #fdeaea;
   --info: #0369a1;
   --info-soft: #e6f2fa;
+  --on-success: #ffffff;
+  --on-warning: #ffffff;
+  --on-error: #ffffff;
+  --on-info: #ffffff;
   --ring: #2563eb;
   --sidebar: #10243e;
   --sidebar-2: #0c1d33;
@@ -40,52 +42,58 @@
   --sidebar-border: rgba(255, 255, 255, 0.09);
   --gold: #d7a94f;
   --chart-grid: #e4eaf2;
-  --card-shadow: 0 1px 2px rgba(15, 27, 45, 0.04), 0 10px 28px -20px rgba(15, 27, 45, 0.22);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -20px rgba(15, 23, 42, 0.22);
   --pop-shadow: 0 24px 64px -20px rgba(9, 20, 36, 0.32);
-}
-
-.dark {
-  --bg: #0a111c;
-  --surface: #101b2b;
-  --surface-2: #162337;
-  --surface-3: #1d2d45;
-  --text: #e9eff7;
-  --text-muted: #9dafc5;
-  --border: #24344b;
-  --border-strong: #354963;
-  --primary: #2c5583;
-  --primary-hover: #356699;
-  --on-primary: #ffffff;
-  --secondary: #6ea8ff;
-  --secondary-hover: #8cbaff;
-  --on-secondary: #081426;
-  --accent: #e2b65f;
-  --accent-strong: #f0c977;
-  --accent-soft: #2b2515;
-  --success: #34d399;
-  --success-soft: #102a22;
-  --warning: #fbbf24;
-  --warning-soft: #2b2210;
-  --error: #f87171;
-  --error-soft: #2d1618;
-  --info: #7dd3fc;
-  --info-soft: #0d2532;
-  --ring: #6ea8ff;
-  --sidebar: #0b1626;
-  --sidebar-2: #081220;
-  --sidebar-fg: #e3ebf5;
-  --sidebar-muted: #8299b5;
-  --sidebar-active: rgba(255, 255, 255, 0.07);
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --gold: #e2b65f;
-  --chart-grid: #223249;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -22px rgba(0, 0, 0, 0.6);
-  --pop-shadow: 0 28px 72px -20px rgba(0, 0, 0, 0.7);
 }
 
 html[lang="ar"] {
   --ui-font: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
   --display-font: "IBM Plex Sans Arabic", "Newsreader", Georgia, serif;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0a1120;
+  --surface: #101a2c;
+  --surface-2: #16223a;
+  --surface-3: #1e2c47;
+  --text: #e8eef7;
+  --text-muted: #9fb0c6;
+  --border: #33465f;
+  --border-strong: #4a6288;
+  --primary: #4d8dff;
+  --primary-hover: #6ba0ff;
+  --on-primary: #08152e;
+  --secondary: #5aa6ff;
+  --secondary-hover: #7db6ff;
+  --on-secondary: #06122a;
+  --accent: #d7a94f;
+  --accent-strong: #f0c977;
+  --accent-soft: #2a2413;
+  --success: #34d399;
+  --success-soft: #0c2a20;
+  --warning: #f3b968;
+  --warning-soft: #2a2109;
+  --error: #f87171;
+  --error-soft: #2a1414;
+  --info: #7dd3fc;
+  --info-soft: #0c2431;
+  --on-success: #052e1f;
+  --on-warning: #2a1c05;
+  --on-error: #2a0a0a;
+  --on-info: #06222e;
+  --ring: #8fb4ff;
+  --sidebar: #0b1424;
+  --sidebar-2: #08101d;
+  --sidebar-fg: #e3ebf5;
+  --sidebar-muted: #8ca4c2;
+  --sidebar-active: rgba(255, 255, 255, 0.1);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --gold: #e6be6a;
+  --chart-grid: #263850;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 28px -20px rgba(0, 0, 0, 0.7);
+  --pop-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
 }
 
 @theme inline {
@@ -103,6 +111,10 @@ html[lang="ar"] {
   --color-secondary: var(--secondary);
   --color-secondary-hover: var(--secondary-hover);
   --color-on-secondary: var(--on-secondary);
+  --color-on-success: var(--on-success);
+  --color-on-warning: var(--on-warning);
+  --color-on-error: var(--on-error);
+  --color-on-info: var(--on-info);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
@@ -151,7 +163,7 @@ html[lang="ar"] {
   }
 
   ::selection {
-    background-color: color-mix(in srgb, var(--secondary) 26%, transparent);
+    background-color: color-mix(in srgb, var(--secondary) 24%, transparent);
     color: var(--text);
   }
 
@@ -208,6 +220,12 @@ html[lang="ar"] {
       linear-gradient(to right, rgba(30, 58, 95, 0.055) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(30, 58, 95, 0.055) 1px, transparent 1px);
     background-size: 40px 40px;
+  }
+
+  .dark .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   }
 
   .numeric {

@@ -1,12 +1,12 @@
 import { cn } from "@/lib/cn";
 
 const tones = [
-  "bg-primary/10 text-primary dark:bg-secondary/15 dark:text-secondary",
+  "bg-primary/10 text-primary",
   "bg-info-soft text-info",
   "bg-success-soft text-success",
   "bg-accent-soft text-accent-strong",
+  "bg-secondary/10 text-secondary",
   "bg-error-soft text-error",
-  "bg-surface-strong text-foreground",
 ];
 
 const sizes = {
@@ -56,7 +56,7 @@ export function Avatar({
         "inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold tracking-wide",
         sizes[size],
         toneFor(name),
-        ring && "ring-2 ring-surface",
+        ring && "ring-2 ring-border",
         className,
       )}
     >

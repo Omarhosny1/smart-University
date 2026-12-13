@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
@@ -86,7 +86,7 @@ export default function ExamsPage() {
             toast({
               variant: "info",
               title: row.code,
-              description: `${row.hall} · ${t("ui.seat")} ${row.seat}`,
+              description: `${row.hall} • ${t("ui.seat")} ${row.seat}`,
             })
           }
         >
@@ -99,7 +99,7 @@ export default function ExamsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Fall 2026 · Final examinations"
+        eyebrow="Fall 2026 • Final examinations"
         title={t("page.student.exams.title")}
         description={t("page.student.exams.desc")}
         actions={
@@ -120,28 +120,25 @@ export default function ExamsPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-        <div className="relative overflow-hidden rounded-card bg-sidebar p-6 text-white shadow-card">
-          <div className="absolute inset-0 bg-grid opacity-50" aria-hidden="true" />
-          <div className="relative">
-            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">
-              <Icon name="calendar-clock" size={13} />
-              {t("common.next")} {t("common.finalExam").toLowerCase()}
-            </div>
-            <p className="mt-3 font-display text-[30px] font-medium leading-none tracking-tight text-white">
-              {daysToFirst} <span className="text-base font-normal text-sidebar-muted">{t("common.days")}</span>
-            </p>
-            <p className="mt-2 text-sm font-medium text-white">{firstExam.course}</p>
-            <p className="mt-1 text-[11px] text-sidebar-muted">
-              {formatDate(firstExam.date, locale)} · {firstExam.time} · {firstExam.hall}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-sidebar-foreground">
-                {t("ui.seat")} {firstExam.seat}
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-sidebar-foreground">
-                {firstExam.duration}
-              </span>
-            </div>
+        <div className="rounded-card border border-primary/15 bg-primary/[0.06] p-6 shadow-card">
+          <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
+            <Icon name="calendar-clock" size={13} />
+            {t("common.next")} {t("common.finalExam").toLowerCase()}
+          </div>
+          <p className="mt-3 font-display text-[30px] font-medium leading-none tracking-tight text-foreground">
+            {daysToFirst} <span className="text-base font-normal text-muted-foreground">{t("common.days")}</span>
+          </p>
+          <p className="mt-2 text-sm font-medium text-foreground">{firstExam.course}</p>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {formatDate(firstExam.date, locale)} • {firstExam.time} • {firstExam.hall}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="rounded-full border border-primary/20 bg-surface px-2.5 py-1 text-[10px] text-muted-foreground">
+              {t("ui.seat")} {firstExam.seat}
+            </span>
+            <span className="rounded-full border border-primary/20 bg-surface px-2.5 py-1 text-[10px] text-muted-foreground">
+              {firstExam.duration}
+            </span>
           </div>
         </div>
 
@@ -149,7 +146,7 @@ export default function ExamsPage() {
           <CardHeader>
             <div>
               <CardTitle>{t("common.overview")}</CardTitle>
-              <CardDescription>Five final exams · January 10–19, 2027</CardDescription>
+              <CardDescription>Five final exams • January 10–19, 2027</CardDescription>
             </div>
           </CardHeader>
           <CardContent>
@@ -231,7 +228,7 @@ export default function ExamsPage() {
               </span>
               <div>
                 <p className="font-medium text-foreground">+20 2 1234 5678</p>
-                <p className="text-[10px] text-muted-foreground">Sun–Thu · 09:00–15:00</p>
+                <p className="text-[10px] text-muted-foreground">Sun–Thu • 09:00–15:00</p>
               </div>
             </div>
             <Badge tone="info">{t("common.demo")}</Badge>

@@ -75,7 +75,7 @@ export default function LecturesPage() {
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
                 active
-                  ? "border-primary bg-primary text-white dark:border-secondary dark:bg-secondary dark:text-[#0b1420]"
+                  ? "border-primary bg-primary text-on-primary"
                   : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground",
               )}
               aria-pressed={active}
@@ -104,7 +104,7 @@ export default function LecturesPage() {
                   className={cn(
                     "flex h-10 w-10 items-center justify-center rounded-lg",
                     lecture.type === "lecture"
-                      ? "bg-primary/8 text-primary dark:bg-secondary/12 dark:text-secondary"
+                      ? "bg-primary/8 text-primary"
                       : lecture.type === "section"
                         ? "bg-info-soft text-info"
                         : "bg-accent-soft text-accent-strong",

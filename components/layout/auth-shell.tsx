@@ -1,8 +1,5 @@
-"use client";
-
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
-import { useTheme } from "@/components/providers/theme-provider";
 import { BrandLockup, BrandMark } from "@/components/layout/brand";
 import { Icon, type IconName } from "@/components/ui/icon";
 
@@ -10,7 +7,6 @@ const featureIcons: IconName[] = ["file-text", "qr-code", "bar-chart"];
 
 export function AuthShell({ children }: { children: ReactNode }) {
   const { t, locale, toggleLocale } = useLocale();
-  const { theme, toggleTheme } = useTheme();
 
   const features = [1, 2, 3].map((index) => ({
     icon: featureIcons[index - 1],
@@ -32,15 +28,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-0.5">
             <button
               type="button"
-              onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
-              aria-label={t("topbar.theme")}
-              title={t("topbar.theme")}
-            >
-              <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
-            </button>
-            <button
-              type="button"
               onClick={toggleLocale}
               className="flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
               aria-label={t("topbar.language")}
@@ -58,7 +45,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
         <footer className="flex flex-col gap-2 border-t border-border/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p className="text-[10px] text-muted-foreground">
-            © 2026 {t("app.name")}
+            Ac 2026 {t("app.name")}
           </p>
           <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
             <Icon name="lock" size={12} />
@@ -70,14 +57,13 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <aside className="relative hidden overflow-hidden border-s border-white/5 bg-sidebar lg:flex lg:flex-col">
         <div className="absolute inset-0 bg-grid" aria-hidden="true" />
         <div
-          className="absolute -top-24 end-[-6rem] h-80 w-80 rounded-full bg-[#d7a94f]/10 blur-3xl"
+          className="absolute -top-24 end-[-6rem] h-80 w-80 rounded-full bg-gold/10 blur-3xl"
           aria-hidden="true"
         />
         <div
           className="absolute bottom-[-6rem] start-[-4rem] h-72 w-72 rounded-full bg-secondary/10 blur-3xl"
           aria-hidden="true"
         />
-
         <div className="relative z-10 flex h-full flex-col justify-between gap-10 p-10 xl:p-14">
           <div className="flex items-center gap-3">
             <BrandMark size={40} />

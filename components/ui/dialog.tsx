@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -14,10 +14,14 @@ function useLayer(open: boolean, onClose: () => void) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const closeRef = useRef(onClose);
-  closeRef.current = onClose;
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- portals render on the client only; deferring mount keeps server output stable.
     setMounted(true);
   }, []);
 
@@ -104,7 +108,7 @@ export function Modal({
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 animate-fade-in bg-[#07101d]/55 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade-in bg-foreground/40 backdrop-blur-[2px]"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
@@ -141,7 +145,7 @@ export function Modal({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-surface-muted/40 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-5 py-3.5">
             {footer}
           </div>
         ) : null}
@@ -175,7 +179,7 @@ export function Drawer({
   return createPortal(
     <div className="fixed inset-0 z-[100]">
       <div
-        className="absolute inset-0 animate-fade-in bg-[#07101d]/55 backdrop-blur-[2px]"
+        className="absolute inset-0 animate-fade-in bg-foreground/40 backdrop-blur-[2px]"
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
@@ -211,7 +215,7 @@ export function Drawer({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-surface-muted/40 px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-5 py-3.5">
             {footer}
           </div>
         ) : null}
@@ -269,7 +273,7 @@ export function ConfirmDialog({
         <span
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-            tone === "danger" ? "bg-error-soft text-error" : "bg-primary/8 text-primary",
+            tone === "danger" ? "bg-error-soft text-error" : "bg-primary/10 text-primary",
           )}
         >
           <Icon name={tone === "danger" ? "alert-triangle" : "help"} size={18} />

@@ -136,7 +136,6 @@ export default function ExamResultsPage() {
               labels={distribution.map((item) => item.label)}
               values={distribution.map((item) => item.value)}
               height={200}
-              colors={["var(--success)", "var(--secondary)", "var(--secondary)", "var(--warning)", "var(--error)"]}
             />
           </CardContent>
         </Card>
@@ -208,15 +207,15 @@ export default function ExamResultsPage() {
         {selected ? (
           <div className="space-y-4">
             <div className="flex items-center justify-center">
-              <div className="relative flex h-24 w-24 items-center justify-center">
+              <div className={`relative flex h-24 w-24 items-center justify-center ${selected.score >= 60 ? "text-success" : "text-error"}`}>
                 <svg className="h-24 w-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
-                  <circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-3)" strokeWidth="8" />
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="8" opacity={0.15} />
                   <circle
                     cx="50"
                     cy="50"
                     r="42"
                     fill="none"
-                    stroke={selected.score >= 60 ? "var(--success)" : "var(--error)"}
+                    stroke="currentColor"
                     strokeWidth="8"
                     strokeLinecap="round"
                     strokeDasharray={`${(selected.score / selected.total) * 264} 264`}

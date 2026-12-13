@@ -145,10 +145,10 @@ export default function AttendancePage() {
           <CardContent>
             <DonutChart
               segments={[
-                { label: t("common.present"), value: 67, color: "var(--success)" },
-                { label: t("common.absent"), value: 3, color: "var(--error)" },
-                { label: t("common.late"), value: 2, color: "var(--warning)" },
-                { label: t("common.excused"), value: 1, color: "var(--info)" },
+                { label: t("common.present"), value: 67 },
+                { label: t("common.absent"), value: 3 },
+                { label: t("common.late"), value: 2 },
+                { label: t("common.excused"), value: 1 },
               ]}
               centerValue={`${rate}%`}
               centerLabel={t("common.attendance")}

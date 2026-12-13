@@ -1,5 +1,5 @@
+﻿import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant =
@@ -16,16 +16,16 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border border-transparent bg-primary text-on-primary hover:bg-primary-hover shadow-sm",
+    "border border-transparent bg-primary text-on-primary shadow-sm hover:bg-primary-hover",
   secondary:
     "border border-border-strong bg-surface text-foreground hover:bg-surface-muted",
   outline:
-    "border border-primary/30 bg-transparent text-primary hover:bg-primary/5 dark:border-secondary/40 dark:text-secondary dark:hover:bg-secondary/10",
+    "border border-primary/30 bg-transparent text-primary hover:bg-primary/5",
   soft: "border border-transparent bg-surface-muted text-foreground hover:bg-surface-strong",
   ghost:
     "border border-transparent bg-transparent text-muted-foreground hover:bg-surface-muted hover:text-foreground",
   danger:
-    "border border-transparent bg-error text-white hover:opacity-90 dark:text-[#2a0b0b]",
+    "border border-transparent bg-error text-on-error hover:opacity-90",
   accent:
     "border border-accent/25 bg-accent-soft text-accent-strong hover:border-accent/40",
   link: "border border-transparent bg-transparent p-0 text-secondary underline-offset-4 hover:underline",
@@ -77,9 +77,14 @@ export function Button({
   );
 }
 
-export interface ButtonLinkProps extends ComponentProps<typeof Link> {
+type LinkHref = ComponentProps<typeof Link>["href"];
+
+export interface ButtonLinkProps
+  extends Omit<ComponentProps<typeof Link>, "href" | "className"> {
+  href: LinkHref;
   variant?: ButtonVariant;
   size?: ButtonSize;
+  className?: string;
   children: ReactNode;
 }
 
@@ -89,7 +94,5 @@ export function ButtonLink({
   className,
   ...props
 }: ButtonLinkProps) {
-  return (
-    <Link className={buttonStyles({ variant, size, className })} {...props} />
-  );
+  return <Link className={buttonStyles({ variant, size, className })} {...props} />;
 }
