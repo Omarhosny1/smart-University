@@ -9,6 +9,8 @@ const statusMap: Record<string, StatusTone> = {
   active: { tone: "success", key: "common.active" },
   inactive: { tone: "neutral", key: "common.inactive" },
   pending: { tone: "warning", key: "common.pending" },
+  notStarted: { tone: "neutral", key: "common.notStarted" },
+  inProgress: { tone: "info", key: "common.inProgress" },
   present: { tone: "success", key: "common.present" },
   absent: { tone: "error", key: "common.absent" },
   late: { tone: "warning", key: "common.late" },

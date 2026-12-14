@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
+import { useTheme } from "@/components/providers/theme-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -26,6 +27,7 @@ export function Topbar({
   onSignOut: () => void;
 }) {
   const { t, locale, toggleLocale } = useLocale();
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const active = findNavItem(role, pathname);
@@ -106,6 +108,16 @@ export function Topbar({
             <Icon name="search" size={18} />
           </Button>
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
+            aria-label={t("topbar.theme")}
+            title={t("topbar.theme")}
+            aria-pressed={theme === "dark"}
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={17} />
+          </button>
           <button
             type="button"
             onClick={toggleLocale}

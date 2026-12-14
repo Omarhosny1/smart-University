@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   applicationName: "Smart University",
 };
 
-const bootScript = `(function(){try{var l=localStorage.getItem("su-locale")==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();`;
+const bootScript = `(function(){try{var l=localStorage.getItem("su-locale")==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";var t=localStorage.getItem("su-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

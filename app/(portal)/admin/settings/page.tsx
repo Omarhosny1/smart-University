@@ -251,10 +251,10 @@ export default function AdminSettingsPage() {
             { label: t("settings.storageUsed"), value: "68%", icon: "database" as IconName },
             { label: t("settings.uptime"), value: "99.98%", icon: "activity" as IconName },
           ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-border p-3">
+            <div key={item.label} className="min-w-0 rounded-lg border border-border p-3">
               <div className="flex items-center gap-2 text-muted-foreground">
-                <Icon name={item.icon} size={14} />
-                <span className="text-[10px] font-medium uppercase tracking-[0.08em]">
+                <Icon name={item.icon} size={14} className="shrink-0" />
+                <span className="min-w-0 text-[10px] font-medium uppercase tracking-[0.08em]">
                   {item.label}
                 </span>
               </div>
@@ -452,16 +452,18 @@ export default function AdminSettingsPage() {
           ].map((session) => (
             <div
               key={session.device}
-              className="flex items-center gap-3 rounded-lg border border-border p-2.5"
+              className="flex flex-col gap-3 rounded-lg border border-border p-2.5 sm:flex-row sm:items-center"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-surface-muted text-muted-foreground">
-                <Icon name={session.icon} size={15} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[12px] font-medium text-foreground">{session.device}</p>
-                <p className="truncate text-[10px] text-muted-foreground">{session.meta}</p>
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-muted-foreground">
+                  <Icon name={session.icon} size={15} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12px] font-medium text-foreground">{session.device}</p>
+                  <p className="truncate text-[10px] text-muted-foreground">{session.meta}</p>
+                </div>
               </div>
-              {session.current ? <Badge tone="success" dot>{t("common.active")}</Badge> : null}
+              {session.current ? <Badge tone="success" dot className="w-fit sm:ms-auto">{t("common.active")}</Badge> : null}
             </div>
           ))}
           <Button
@@ -600,7 +602,7 @@ export default function AdminSettingsPage() {
 
       <div className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-muted/50 px-4 py-3">
         <Icon name="info" size={16} className="mt-0.5 shrink-0 text-info" />
-        <p className="text-[11px] leading-relaxed text-muted-foreground">{t("common.demoNote")}</p>
+        <p className="min-w-0 text-[11px] leading-relaxed text-muted-foreground">{t("common.demoNote")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

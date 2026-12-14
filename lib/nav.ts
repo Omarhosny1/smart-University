@@ -18,7 +18,10 @@ export const navByRole: Record<Role, NavGroup[]> = {
   student: [
     {
       labelKey: "group.overview",
-      items: [{ href: "/student", labelKey: "nav.dashboard", icon: "layout-dashboard" }],
+      items: [
+        { href: "/student", labelKey: "nav.dashboard", icon: "layout-dashboard" },
+        { href: "/student/assistant", labelKey: "nav.assistant", icon: "sparkles" },
+      ],
     },
     {
       labelKey: "group.academics",
@@ -35,6 +38,7 @@ export const navByRole: Record<Role, NavGroup[]> = {
       items: [
         { href: "/student/library", labelKey: "nav.books", icon: "book-open" },
         { href: "/student/lectures", labelKey: "nav.lectures", icon: "play-circle" },
+        { href: "/student/assignments", labelKey: "nav.assignments", icon: "clipboard-list" },
         { href: "/student/surveys", labelKey: "nav.surveys", icon: "list-checks" },
         { href: "/student/videos", labelKey: "nav.videoSubmissions", icon: "video" },
       ],
@@ -54,7 +58,10 @@ export const navByRole: Record<Role, NavGroup[]> = {
   doctor: [
     {
       labelKey: "group.overview",
-      items: [{ href: "/doctor", labelKey: "nav.dashboard", icon: "layout-dashboard" }],
+      items: [
+        { href: "/doctor", labelKey: "nav.dashboard", icon: "layout-dashboard" },
+        { href: "/doctor/assistant", labelKey: "nav.assistant", icon: "sparkles" },
+      ],
     },
     {
       labelKey: "group.teaching",
@@ -96,7 +103,10 @@ export const navByRole: Record<Role, NavGroup[]> = {
   admin: [
     {
       labelKey: "group.overview",
-      items: [{ href: "/admin", labelKey: "nav.dashboard", icon: "layout-dashboard" }],
+      items: [
+        { href: "/admin", labelKey: "nav.dashboard", icon: "layout-dashboard" },
+        { href: "/admin/assistant", labelKey: "nav.assistant", icon: "sparkles" },
+      ],
     },
     {
       labelKey: "group.people",

@@ -339,6 +339,206 @@ export const videoSubmissions: VideoSubmission[] = [
   { id: "v5", title: "Gradient Descent Intuition", course: "Machine Learning", code: "CS 431", due: "2026-11-01", submitted: "2026-11-02", duration: "7:04", status: "late", score: 81 },
 ];
 
+export interface AssignmentQuestion {
+  id: string;
+  prompt: string;
+  options: string[];
+  answer: number;
+  points: number;
+}
+
+export interface StudentAssignment {
+  id: string;
+  title: string;
+  course: string;
+  code: string;
+  instructor: string;
+  kind: "quiz" | "assignment";
+  due: string;
+  durationMinutes: number;
+  totalPoints: number;
+  status: "notStarted" | "inProgress" | "submitted" | "graded" | "overdue";
+  score?: number;
+  questions: AssignmentQuestion[];
+}
+
+export const studentAssignments: StudentAssignment[] = [
+  {
+    id: "sa1",
+    title: "Quiz 4 - Normalization & Transactions",
+    course: "Database Systems",
+    code: "CS 342",
+    instructor: "Dr. Omar Khalid",
+    kind: "quiz",
+    due: "2026-12-14T23:59:00",
+    durationMinutes: 20,
+    totalPoints: 20,
+    status: "notStarted",
+    questions: [
+      {
+        id: "sa1q1",
+        prompt: "Which normal form removes partial dependency on a composite key?",
+        options: ["1NF", "2NF", "3NF", "BCNF"],
+        answer: 1,
+        points: 5,
+      },
+      {
+        id: "sa1q2",
+        prompt: "A transaction that completes all operations successfully should end with:",
+        options: ["ROLLBACK", "COMMIT", "SAVEPOINT", "LOCK"],
+        answer: 1,
+        points: 5,
+      },
+      {
+        id: "sa1q3",
+        prompt: "Which isolation issue allows reading uncommitted data?",
+        options: ["Dirty read", "Phantom read", "Lost update", "Deadlock"],
+        answer: 0,
+        points: 5,
+      },
+      {
+        id: "sa1q4",
+        prompt: "BCNF is stricter than 3NF.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 5,
+      },
+    ],
+  },
+  {
+    id: "sa2",
+    title: "Quiz 3 - Virtual Memory",
+    course: "Operating Systems",
+    code: "CS 355",
+    instructor: "Dr. Hana Yousef",
+    kind: "quiz",
+    due: "2026-12-16T18:00:00",
+    durationMinutes: 15,
+    totalPoints: 15,
+    status: "inProgress",
+    questions: [
+      {
+        id: "sa2q1",
+        prompt: "Which page replacement algorithm can suffer from Belady's anomaly?",
+        options: ["LRU", "FIFO", "Optimal", "Clock"],
+        answer: 1,
+        points: 5,
+      },
+      {
+        id: "sa2q2",
+        prompt: "A page fault occurs when:",
+        options: [
+          "A page is already in memory",
+          "The requested page is not in memory",
+          "The CPU cache is full",
+          "A process terminates",
+        ],
+        answer: 1,
+        points: 5,
+      },
+      {
+        id: "sa2q3",
+        prompt: "Thrashing is caused by excessive paging activity.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 5,
+      },
+    ],
+  },
+  {
+    id: "sa3",
+    title: "Assignment 2 - Model Evaluation",
+    course: "Machine Learning",
+    code: "CS 431",
+    instructor: "Dr. Layla Al-Mansoori",
+    kind: "assignment",
+    due: "2026-12-18T23:59:00",
+    durationMinutes: 30,
+    totalPoints: 30,
+    status: "notStarted",
+    questions: [
+      {
+        id: "sa3q1",
+        prompt: "Precision measures the share of predicted positives that are correct.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 10,
+      },
+      {
+        id: "sa3q2",
+        prompt: "Which metric is most useful for imbalanced classification?",
+        options: ["Accuracy only", "F1-score", "File size", "Compile time"],
+        answer: 1,
+        points: 10,
+      },
+      {
+        id: "sa3q3",
+        prompt: "A confusion matrix can be used to compute recall.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 10,
+      },
+    ],
+  },
+  {
+    id: "sa4",
+    title: "Quiz 2 - Logic & Proofs",
+    course: "Discrete Mathematics",
+    code: "MA 241",
+    instructor: "Dr. Sami Nasser",
+    kind: "quiz",
+    due: "2026-12-05T12:00:00",
+    durationMinutes: 10,
+    totalPoints: 10,
+    status: "graded",
+    score: 9,
+    questions: [
+      {
+        id: "sa4q1",
+        prompt: "The contrapositive of p -> q is:",
+        options: ["q -> p", "not q -> not p", "not p -> not q", "p and q"],
+        answer: 1,
+        points: 5,
+      },
+      {
+        id: "sa4q2",
+        prompt: "A proof by contradiction assumes the negation of the statement.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 5,
+      },
+    ],
+  },
+  {
+    id: "sa5",
+    title: "Quiz 1 - Requirements Basics",
+    course: "Software Engineering Lab",
+    code: "CS 390",
+    instructor: "Eng. Nour Adel",
+    kind: "quiz",
+    due: "2026-12-02T17:00:00",
+    durationMinutes: 10,
+    totalPoints: 10,
+    status: "overdue",
+    questions: [
+      {
+        id: "sa5q1",
+        prompt: "A user story should describe value from the user's perspective.",
+        options: ["True", "False"],
+        answer: 0,
+        points: 5,
+      },
+      {
+        id: "sa5q2",
+        prompt: "Which is a non-functional requirement?",
+        options: ["Login form", "Response time under 2 seconds", "Add to cart button", "Profile page"],
+        answer: 1,
+        points: 5,
+      },
+    ],
+  },
+];
+
 export interface AttendanceRecord {
   id: string;
   course: string;

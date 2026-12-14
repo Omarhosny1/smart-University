@@ -55,10 +55,10 @@ export default function DoctorProfilePage() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
-        <div className="space-y-4">
+      <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)] xl:items-start">
+        <div className="space-y-4 xl:sticky xl:top-24">
           <Card>
-            <CardContent className="flex flex-col items-center p-6 text-center">
+            <CardContent className="flex flex-col items-center p-5 text-center sm:p-6">
               <div className="relative">
                 <Avatar name={profile.name} size="xl" className="h-20 w-20 text-2xl" />
                 <span className="absolute -bottom-1 -end-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-surface bg-success text-on-success">
@@ -66,7 +66,7 @@ export default function DoctorProfilePage() {
                 </span>
               </div>
               <p className="mt-3 font-display text-lg font-medium text-foreground">{profile.name}</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">{profile.email}</p>
+              <p className="mt-0.5 break-all text-[11px] text-muted-foreground">{profile.email}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                 <Badge tone="gold">{profile.title}</Badge>
                 <Badge tone="primary">{profile.department}</Badge>
@@ -79,7 +79,7 @@ export default function DoctorProfilePage() {
                 ].map((row) => (
                   <div key={row.icon} className="flex items-center gap-2.5 text-[11px] text-muted-foreground">
                     <Icon name={row.icon} size={13} className="shrink-0" />
-                    <span className="truncate">{row.value}</span>
+                    <span className="min-w-0 break-words">{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -96,15 +96,15 @@ export default function DoctorProfilePage() {
           </Card>
 
           <Card>
-            <CardContent className="space-y-2.5 p-4">
+            <CardContent className="grid gap-2.5 p-4 sm:grid-cols-2 xl:grid-cols-1">
               {[
                 { label: t("common.code"), value: profile.employeeId, icon: "key" as const },
                 { label: t("common.courses"), value: doctorCourses.map((course) => course.code).join(", "), icon: "graduation-cap" as const },
                 { label: t("common.joined"), value: profile.joined, icon: "calendar" as const },
                 { label: t("common.officeHours"), value: "Tue & Thu · 11:00–13:00", icon: "clock" as const },
               ].map((row) => (
-                <div key={row.label} className="flex items-start gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-muted-foreground">
+                <div key={row.label} className="flex items-start gap-2.5 rounded-lg border border-border/70 bg-surface-muted/30 p-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface text-muted-foreground">
                     <Icon name={row.icon} size={14} />
                   </span>
                   <div className="min-w-0">
@@ -117,9 +117,9 @@ export default function DoctorProfilePage() {
           </Card>
         </div>
 
-        <Card className="p-1">
+        <Card className="min-w-0 overflow-hidden p-1">
           <Tabs
-            className="p-4"
+            className="p-3 sm:p-4"
             items={[
               {
                 value: "personal",
@@ -149,9 +149,9 @@ export default function DoctorProfilePage() {
                     <Field label={t("ui.bio")} htmlFor="fac-bio">
                       <Textarea id="fac-bio" rows={4} defaultValue={profile.bio} />
                     </Field>
-                    <div className="flex justify-end gap-2 border-t border-border pt-4">
-                      <Button variant="secondary">{t("common.reset")}</Button>
-                      <Button onClick={save}>{t("common.saveChanges")}</Button>
+                    <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
+                      <Button variant="secondary" className="w-full sm:w-auto">{t("common.reset")}</Button>
+                      <Button onClick={save} className="w-full sm:w-auto">{t("common.saveChanges")}</Button>
                     </div>
                   </div>
                 ),
@@ -188,15 +188,16 @@ export default function DoctorProfilePage() {
                         ))}
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                    <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:flex-wrap">
                       <Button
                         variant="secondary"
+                        className="w-full sm:w-auto"
                         onClick={() => toast({ variant: "success", title: t("ui.download"), description: "faculty-cv.pdf (demo)" })}
                       >
                         <Icon name="download" size={15} />
                         {t("common.download")}
                       </Button>
-                      <Button variant="ghost" onClick={() => toast({ variant: "info", title: t("common.contact"), description: profile.email })}>
+                      <Button variant="ghost" className="w-full sm:w-auto" onClick={() => toast({ variant: "info", title: t("common.contact"), description: profile.email })}>
                         <Icon name="mail" size={15} />
                         {t("common.contact")}
                       </Button>
@@ -220,7 +221,7 @@ export default function DoctorProfilePage() {
                         <Input id="fac-confirm" type="password" placeholder="••••••••" />
                       </Field>
                     </div>
-                    <Button onClick={() => toast({ variant: "success", title: t("ui.savedToast"), description: t("ui.updatePassword") })}>
+                    <Button className="w-full sm:w-auto" onClick={() => toast({ variant: "success", title: t("ui.savedToast"), description: t("ui.updatePassword") })}>
                       {t("ui.updatePassword")}
                     </Button>
                     <div className="space-y-3 border-t border-border pt-4">
@@ -235,17 +236,19 @@ export default function DoctorProfilePage() {
                       <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                         {t("ui.activeSessions")}
                       </p>
-                      <div className="flex items-center gap-3 rounded-lg border border-border p-3">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-surface-muted text-muted-foreground">
-                          <Icon name="monitor" size={14} />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-medium text-foreground">Chrome · Windows</p>
-                          <p className="text-[10px] text-muted-foreground">Cairo, Egypt · {t("ui.thisDevice")}</p>
+                      <div className="flex flex-col gap-3 rounded-lg border border-border p-3 sm:flex-row sm:items-center">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-muted-foreground">
+                            <Icon name="monitor" size={14} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[11px] font-medium text-foreground">Chrome · Windows</p>
+                            <p className="text-[10px] text-muted-foreground">Cairo, Egypt · {t("ui.thisDevice")}</p>
+                          </div>
                         </div>
-                        <Badge tone="success">{t("common.active")}</Badge>
+                        <Badge tone="success" className="w-fit sm:ms-auto">{t("common.active")}</Badge>
                       </div>
-                      <Button variant="ghost" size="sm" className="mt-2 text-error" onClick={() => toast({ variant: "info", title: t("ui.signOutAll") })}>
+                      <Button variant="ghost" size="sm" className="mt-2 w-full text-error sm:w-auto" onClick={() => toast({ variant: "info", title: t("ui.signOutAll") })}>
                         {t("ui.signOutAll")}
                       </Button>
                     </div>
@@ -271,7 +274,7 @@ export default function DoctorProfilePage() {
                       <SwitchField label={t("ui.pushNotifications")} description="Browser notifications for live sessions." checked={pushAlerts} onChange={setPushAlerts} />
                       <SwitchField label={t("common.officeHours")} description="Show office hours on your public faculty page." checked={officeHours} onChange={setOfficeHours} />
                     </div>
-                    <Button onClick={save}>{t("common.saveChanges")}</Button>
+                    <Button className="w-full sm:w-auto" onClick={save}>{t("common.saveChanges")}</Button>
                   </div>
                 ),
               },

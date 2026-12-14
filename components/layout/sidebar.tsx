@@ -34,7 +34,7 @@ export function Sidebar({
         "fixed inset-y-0 start-0 z-50 flex w-[272px] flex-col border-e border-white/5 bg-sidebar text-sidebar-foreground transition-transform duration-300 ease-out lg:translate-x-0",
         open
           ? "translate-x-0 shadow-pop"
-          : "-translate-x-full rtl:translate-x-full",
+          : "max-lg:-translate-x-full max-lg:rtl:translate-x-full",
       )}
     >
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/8 px-4">
