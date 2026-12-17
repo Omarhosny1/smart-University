@@ -37,7 +37,7 @@ function toMinutes(time: string) {
 }
 
 export default function SchedulePage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { toast } = useToast();
   const [week, setWeek] = useState(11);
 
@@ -47,10 +47,26 @@ export default function SchedulePage() {
     [],
   );
 
+  const weekDates = useMemo(() => {
+    const firstDay = new Date(Date.UTC(2026, 11, 6));
+    firstDay.setUTCDate(firstDay.getUTCDate() + (week - 11) * 7);
+    const formatter = new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+
+    return days.map((_, index) => {
+      const date = new Date(firstDay);
+      date.setUTCDate(firstDay.getUTCDate() + index);
+      return formatter.format(date);
+    });
+  }, [locale, week]);
+
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={`${t("ui.weekOf")} · Dec 6 – 12, 2026`}
+        eyebrow={`${t("ui.weekOf")} · ${weekDates[0]} – ${weekDates[4]}`}
         title={t("page.student.schedule.title")}
         description={t("page.student.schedule.desc")}
         actions={
@@ -121,29 +137,40 @@ export default function SchedulePage() {
           </div>
         </CardHeader>
         <CardContent className="px-0 pb-0">
-          <div className="overflow-x-auto">
+          <div className="max-h-[640px] overflow-auto" role="region" aria-label={t("page.student.schedule.title")}>
             <div className="min-w-[880px]">
-              <div className="grid grid-cols-[56px_repeat(5,minmax(0,1fr))] border-y border-border bg-surface-muted/50">
-                <div className="px-2 py-2.5" />
-                {days.map((day) => (
+              <div className="sticky top-0 z-20 grid grid-cols-[56px_repeat(5,minmax(0,1fr))] border-y border-border bg-surface">
+                <div className="sticky start-0 z-30 bg-surface px-2 py-2.5" />
+                {days.map((day, index) => (
                   <div
                     key={day}
                     className={cn(
-                      "border-s border-border px-3 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground",
-                      day === "sunday" && "bg-primary/[0.04] text-foreground",
+                      "border-s border-border px-3 py-2 text-center",
+                      day === "sunday" && "bg-primary/[0.04]",
                     )}
                   >
-                    {t(`common.${day}`)}
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground">
+                      {t(`common.${day}`)}
+                    </p>
+                    <p className="mt-0.5 text-[9px] font-medium text-muted-foreground">
+                      {weekDates[index]}
+                    </p>
                   </div>
                 ))}
               </div>
               <div className="grid grid-cols-[56px_repeat(5,minmax(0,1fr))]">
-                <div className="relative" style={{ height: (endHour - startHour) * hourHeight }}>
-                  {Array.from({ length: endHour - startHour }, (_, index) => (
+                <div
+                  className="sticky start-0 z-10 bg-surface"
+                  style={{ height: (endHour - startHour) * hourHeight }}
+                >
+                  {Array.from({ length: endHour - startHour + 1 }, (_, index) => (
                     <div
                       key={index}
-                      className="absolute end-2 -translate-y-1/2 text-[10px] text-muted-foreground"
-                      style={{ top: index * hourHeight }}
+                      className={cn(
+                        "absolute end-2 text-[9px] tabular-nums text-muted-foreground",
+                        index === 0 ? "top-1" : index === endHour - startHour ? "bottom-1" : "-translate-y-1/2",
+                      )}
+                      style={index > 0 && index < endHour - startHour ? { top: index * hourHeight } : undefined}
                     >
                       {String(startHour + index).padStart(2, "0")}:00
                     </div>
@@ -152,30 +179,42 @@ export default function SchedulePage() {
                 {days.map((day) => (
                   <div
                     key={day}
-                    className="relative border-s border-border"
+                    className="relative border-s border-border bg-surface"
                     style={{ height: (endHour - startHour) * hourHeight }}
                   >
-                    {Array.from({ length: endHour - startHour }, (_, index) => (
+                    {Array.from({ length: (endHour - startHour) * 2 + 1 }, (_, index) => (
                       <div
                         key={index}
-                        className="absolute inset-x-0 border-t border-border/60"
-                        style={{ top: index * hourHeight }}
+                        className={cn(
+                          "absolute inset-x-0 border-t",
+                          index % 2 === 0 ? "border-border/70" : "border-border/35",
+                        )}
+                        style={{ top: index * (hourHeight / 2) }}
                       />
                     ))}
                     {weeklySchedule
                       .filter((entry) => entry.day === day)
                       .map((entry) => {
-                        const start = toMinutes(entry.start) - startHour * 60;
-                        const duration = toMinutes(entry.end) - toMinutes(entry.start);
+                        const start = ((toMinutes(entry.start) - startHour * 60) / 60) * hourHeight;
+                        const duration = ((toMinutes(entry.end) - toMinutes(entry.start)) / 60) * hourHeight;
                         const style = typeStyles[entry.type];
                         return (
-                          <div
+                          <button
                             key={entry.id}
+                            type="button"
                             className={cn(
-                              "absolute inset-x-1.5 overflow-hidden rounded-md border p-2 transition-colors",
+                              "absolute inset-x-1.5 overflow-hidden rounded-md border px-2 py-1.5 text-start shadow-xs transition-[border-color,background-color,transform] hover:-translate-y-px focus-visible:z-10",
                               style.card,
                             )}
                             style={{ top: start + 2, height: duration - 4 }}
+                            onClick={() =>
+                              toast({
+                                variant: "info",
+                                title: `${entry.code} · ${entry.course}`,
+                                description: `${t(`common.${entry.day}`)} · ${entry.start}–${entry.end} · ${entry.room}`,
+                              })
+                            }
+                            aria-label={`${entry.course}, ${entry.code}, ${entry.start}–${entry.end}, ${entry.room}, ${entry.instructor}`}
                           >
                             <p className={cn("truncate text-[10px] font-semibold", style.text)}>
                               {entry.code}
@@ -186,10 +225,11 @@ export default function SchedulePage() {
                             <p className="numeric mt-1 text-[9px] text-muted-foreground">
                               {entry.start}–{entry.end}
                             </p>
-                            <p className="mt-0.5 truncate text-[9px] text-muted-foreground">
+                            <p className="mt-0.5 flex items-center gap-1 truncate text-[9px] text-muted-foreground">
+                              <Icon name="map-pin" size={9} className="shrink-0" />
                               {entry.room}
                             </p>
-                          </div>
+                          </button>
                         );
                       })}
                   </div>
