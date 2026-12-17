@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { IconSwap } from "@/components/motion/icon-swap";
 import { Icon } from "@/components/ui/icon";
 import { Select } from "@/components/ui/input";
 import { PageHeader } from "@/components/ui/page-header";
@@ -95,10 +96,18 @@ export default function QrAttendancePage() {
     });
   };
 
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
   const copy = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(code).catch(() => undefined);
     }
+    setCopied(true);
     toast({ variant: "info", title: t("common.copied"), description: code });
   };
 
@@ -146,7 +155,7 @@ export default function QrAttendancePage() {
                   {code}
                 </span>
                 <Button variant="ghost" size="sm" onClick={copy} aria-label={t("common.copy")}>
-                  <Icon name="copy" size={15} />
+                  <IconSwap name={copied ? "check" : "copy"} size={15} className={copied ? "text-success" : undefined} />
                 </Button>
               </div>
               <p className="mt-2 flex items-center justify-center gap-1 text-[10px] text-muted-foreground">

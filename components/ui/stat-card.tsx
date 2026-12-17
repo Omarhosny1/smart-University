@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AnimatedNumber } from "@/components/motion/animated-number";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { cn } from "@/lib/cn";
 
@@ -43,7 +44,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-card border border-border bg-surface p-5 shadow-card transition-[border-color,box-shadow] duration-200 hover:border-border-strong",
+        "group rounded-card border border-border bg-surface p-5 shadow-card transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-border-strong",
         className,
       )}
     >
@@ -51,13 +52,13 @@ export function StatCard({
         <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
           {label}
         </p>
-        <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", iconToneClasses[tone])}>
+        <span className={cn("stat-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", iconToneClasses[tone])}>
           <Icon name={icon} size={17} />
         </span>
       </div>
       <div className="mt-3 flex items-end gap-1.5">
         <span className="numeric text-[26px] font-semibold leading-none tracking-tight text-foreground">
-          {value}
+          <AnimatedNumber value={value} />
         </span>
         {unit ? <span className="pb-0.5 text-xs text-muted-foreground">{unit}</span> : null}
       </div>

@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { easeOut, spring } from "@/components/motion/presets";
 import { cn } from "@/lib/cn";
 
 export interface TabItem {
@@ -75,19 +77,39 @@ export function Tabs({
               className={cn(
                 "relative -mb-px flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 selected
-                  ? "border-secondary text-foreground"
+                  ? "border-transparent text-foreground"
                   : "border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground",
               )}
             >
+              {selected ? (
+                // Shared layoutId makes the underline slide between tabs.
+                <motion.span
+                  layoutId={`${baseId}-indicator`}
+                  transition={spring}
+                  className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-secondary"
+                  aria-hidden="true"
+                />
+              ) : null}
               {item.label}
               {item.count !== undefined ? (
                 <span
                   className={cn(
-                    "numeric rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none",
+                    "numeric inline-flex rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none",
                     selected ? "bg-primary/10 text-primary" : "bg-surface-muted text-muted-foreground",
                   )}
                 >
-                  {item.count}
+                  {/* New count pops in; skipped on first render. */}
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={String(item.count)}
+                      initial={{ scale: 0.4, opacity: 0, y: -4 }}
+                      animate={{ scale: 1, opacity: 1, y: 0 }}
+                      exit={{ scale: 0.4, opacity: 0, y: 4 }}
+                      transition={{ type: "spring", stiffness: 600, damping: 22 }}
+                    >
+                      {item.count}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
               ) : null}
             </button>
@@ -95,7 +117,11 @@ export function Tabs({
         })}
       </div>
       {activeItem ? (
-        <div
+        <motion.div
+          key={activeItem.value}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: easeOut }}
           role="tabpanel"
           id={`${baseId}-panel-${activeItem.value}`}
           aria-labelledby={`${baseId}-tab-${activeItem.value}`}
@@ -103,7 +129,7 @@ export function Tabs({
           className="pt-5 focus-visible:outline-none"
         >
           {activeItem.content}
-        </div>
+        </motion.div>
       ) : null}
     </div>
   );

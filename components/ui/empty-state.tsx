@@ -22,7 +22,7 @@ export function EmptyState({
         className,
       )}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-muted text-muted-foreground shadow-card">
+      <span className="icon-float flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-surface-muted text-muted-foreground shadow-card">
         <Icon name={icon} size={22} />
       </span>
       <h3 className="mt-4 text-sm font-semibold text-foreground">{title}</h3>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -115,7 +115,10 @@ export default function AdminDashboardPage() {
                 <CardTitle>{t("ui.departmentOverview")}</CardTitle>
                 <CardDescription>{departments.length} {t("common.departments").toLowerCase()}</CardDescription>
               </div>
-              <ButtonLink href="/admin/departments" variant="ghost" size="sm">{t("common.viewAll")}</ButtonLink>
+              <ButtonLink href="/admin/departments" variant="ghost" size="sm">
+                {t("common.viewAll")}
+                <Icon name="arrow-right" size={13} className="rtl:rotate-180" />
+              </ButtonLink>
             </CardHeader>
             <CardContent className="p-0">
               <div className="divide-y divide-border">

@@ -7,6 +7,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
+import { IconSwap } from "@/components/motion/icon-swap";
 import { Icon } from "@/components/ui/icon";
 
 export default function ResetPasswordPage() {
@@ -105,7 +106,7 @@ export default function ResetPasswordPage() {
                     className="absolute end-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
                     aria-label={show ? t("auth.hidePassword") : t("auth.showPassword")}
                   >
-                    <Icon name={show ? "eye-off" : "eye"} size={16} />
+                    <IconSwap name={show ? "eye-off" : "eye"} size={16} />
                   </button>
                 </div>
               </Field>

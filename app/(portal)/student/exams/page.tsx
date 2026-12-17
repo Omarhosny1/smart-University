@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type ChangeEvent } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Modal } from "@/components/ui/dialog";
-import { Field, Input, Textarea } from "@/components/ui/input";
+import { Checkbox, Field, Input, Textarea } from "@/components/ui/input";
 import { DataTable, type DataTableColumn } from "@/components/ui/table";
 import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/ui/page-header";
@@ -316,13 +316,11 @@ export default function ExamsPage() {
           </CardHeader>
           <CardContent className="space-y-2.5">
             {[t("ui.idCard"), t("ui.calculator"), t("ui.pencilCase"), t("ui.waterBottle")].map((item) => (
-              <label key={item} className="flex items-center gap-2.5 text-[11px] text-foreground">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 rounded border-border text-primary focus:ring-ring"
-                />
-                {item}
-              </label>
+              <Checkbox
+                key={item}
+                label={item}
+                className="text-[11px] transition-colors has-[:checked]:text-muted-foreground has-[:checked]:line-through"
+              />
             ))}
           </CardContent>
         </Card>

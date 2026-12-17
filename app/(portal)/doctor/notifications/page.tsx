@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Badge } from "@/components/ui/badge";
@@ -205,12 +206,20 @@ export default function DoctorNotificationsPage() {
                     : "border-primary/20 bg-primary/[0.035] hover:border-primary/40",
                 )}
               >
-                {!item.read ? (
-                  <span className="absolute end-4 top-4 h-2 w-2 rounded-full bg-primary" aria-label={t("common.unread")} />
-                ) : null}
+                <AnimatePresence initial={false}>
+                  {!item.read ? (
+                    <motion.span
+                      key="unread"
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 24 }}
+                      className="absolute end-4 top-4 h-2 w-2 rounded-full bg-primary"
+                      aria-label={t("common.unread")}
+                    />
+                  ) : null}
+                </AnimatePresence>
                 <span
                   className={cn(
-                    "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+                    "icon-tile mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                     meta.tone === "success"
                       ? "bg-success-soft text-success"
                       : meta.tone === "warning"

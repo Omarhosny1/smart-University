@@ -1,4 +1,4 @@
-﻿import type { SVGProps } from "react";
+import type { SVGProps } from "react";
 import type { IconType } from "react-icons";
 import {
   LuActivity,
@@ -221,6 +221,8 @@ export function Icon({ name, size = 20, className, ...props }: IconProps) {
     <LucideIcon
       size={size}
       className={className}
+      // Hook for the icon micro-animations in globals.css ("Icon motion").
+      data-icon={name}
       aria-hidden="true"
       focusable="false"
       strokeWidth={1.75}

@@ -1,9 +1,9 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   color-scheme: light;
-  --ui-font: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --display-font: "Newsreader", "IBM Plex Sans Arabic", Georgia, "Times New Roman", serif;
+  --ui-font: var(--font-jakarta), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --display-font: var(--font-newsreader), var(--font-plex-arabic), Georgia, "Times New Roman", serif;
 
   --bg: #f5f7fb;
   --surface: #ffffff;
@@ -48,8 +48,8 @@
 }
 
 html[lang="ar"] {
-  --ui-font: "IBM Plex Sans Arabic", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --display-font: "IBM Plex Sans Arabic", "Newsreader", Georgia, serif;
+  --ui-font: var(--font-plex-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --display-font: var(--font-plex-arabic), var(--font-newsreader), Georgia, serif;
 }
 
 .dark {
@@ -259,6 +259,22 @@ html[lang="ar"] {
     animation: su-slide-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
+  /*
+   * Staggered entrance for each page's top-level sections (header, stat row,
+   * cards...). Applied by <PageTransition>; :where() keeps specificity at 0 so
+   * any explicit animation utility on a section still wins.
+   */
+  :where(.page-stagger > * > *) {
+    /* "backwards", not "both": no transform is left behind once it finishes,
+       so fixed/sticky descendants keep positioning against the viewport. */
+    animation: su-fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  :where(.page-stagger > * > *:nth-child(2)) { animation-delay: 60ms; }
+  :where(.page-stagger > * > *:nth-child(3)) { animation-delay: 120ms; }
+  :where(.page-stagger > * > *:nth-child(4)) { animation-delay: 180ms; }
+  :where(.page-stagger > * > *:nth-child(5)) { animation-delay: 240ms; }
+  :where(.page-stagger > * > *:nth-child(n + 6)) { animation-delay: 300ms; }
+
   .scrollbar-none {
     scrollbar-width: none;
   }
@@ -324,4 +340,497 @@ html[lang="ar"] {
 
 .live-dot {
   animation: su-pulse-ring 2.4s ease-out infinite;
+}
+
+/* ======================================================================== */
+/* Motion system: icon hover animations and micro-interactions.             */
+/*                                                                          */
+/* Every <Icon> carries data-icon="<name>", so each kind of icon reacts in   */
+/* its own way when its button/link is hovered or keyboard-focused.          */
+/*  - `translate` = resting nudge, in screen space (mirrored via --motion-dir).*/
+/*  - `transform` = rotations, scales and slide-through keyframes. It applies */
+/*    after Tailwind's rotate/scale (e.g. rtl:rotate-180), so slides follow   */
+/*    the arrow's own direction in Arabic automatically.                      */
+/* Hover styles only apply on devices that can really hover; keyboard focus  */
+/* gets the same feedback everywhere. Generated sections stay in sync.       */
+/* ======================================================================== */
+
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1); /* smooth ease-out */
+  --motion-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* light overshoot, pops only */
+  --motion-fast: 160ms;
+  --motion-base: 300ms;
+  --motion-slow: 460ms;
+  --motion-nudge: 3px;
+  --motion-dir: 1;
+}
+
+[dir="rtl"] {
+  --motion-dir: -1;
+}
+
+svg[data-icon] {
+  /* rotate/scale are listed so Tailwind utilities on icons (e.g. a menu
+     chevron's rotate-180) still animate instead of snapping. */
+  transition:
+    color var(--motion-fast) ease,
+    stroke var(--motion-fast) ease,
+    fill var(--motion-base) ease,
+    rotate var(--motion-base) var(--motion-ease),
+    scale var(--motion-base) var(--motion-ease),
+    translate var(--motion-base) var(--motion-ease),
+    transform var(--motion-base) var(--motion-ease);
+}
+
+.nav-label {
+  transition: translate var(--motion-base) var(--motion-ease);
+}
+
+.icon-tile {
+  transition:
+    transform var(--motion-base) var(--motion-ease),
+    box-shadow var(--motion-base) ease,
+    color var(--motion-fast) ease;
+}
+
+.stat-icon {
+  transition: transform var(--motion-base) var(--motion-ease);
+}
+
+svg[data-icon="bell"] {
+  transform-origin: 50% 10%;
+}
+
+/* Text links: an underline that draws in, coordinated with the color change. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition:
+    background-size var(--motion-base) var(--motion-ease),
+    color var(--motion-fast) ease;
+}
+[dir="rtl"] .link-underline {
+  background-position: 100% 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon]:where(:not([data-icon^="chevron"], [data-icon="x"], [data-icon="check"], .icon-tile *, .stat-icon *)) {
+    translate: 0 -1.5px;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="arrow-right"] {
+    translate: calc(var(--motion-nudge) * var(--motion-dir)) 0;
+    animation: su-slide-through var(--motion-slow) var(--motion-ease);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="arrow-left"] {
+    translate: calc(var(--motion-nudge) * var(--motion-dir) * -1) 0;
+    animation: su-slide-through-back var(--motion-slow) var(--motion-ease);
+  }
+  .group:hover :is(svg[data-icon="arrow-right"], svg[data-icon="chevron-right"]) {
+    translate: calc(var(--motion-nudge) * var(--motion-dir)) 0;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="chevron-right"] {
+    translate: calc(2px * var(--motion-dir)) 0;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="chevron-left"] {
+    translate: calc(-2px * var(--motion-dir)) 0;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="chevron-down"] {
+    translate: 0 1.5px;
+  }
+  :is(a, button, [role="button"], [role="menuitem"], .group):hover svg[data-icon="arrow-up-right"] {
+    translate: calc(2px * var(--motion-dir)) -2px;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="arrow-up-right"], svg[data-icon="send"]) {
+    animation: su-slide-through-diagonal var(--motion-slow) var(--motion-ease);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="download"] {
+    animation: su-slide-through-down var(--motion-slow) var(--motion-ease);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="upload"] {
+    translate: 0 -1.5px;
+    animation: su-slide-through-up var(--motion-slow) var(--motion-ease);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="logout"], svg[data-icon="login"]) {
+    translate: 2px 0;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="plus"], svg[data-icon="x"]) {
+    transform: rotate(90deg);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="refresh"] {
+    transform: rotate(180deg);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="settings"], svg[data-icon="sun"]) {
+    transform: rotate(45deg);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="moon"], svg[data-icon="languages"], svg[data-icon="globe"]) {
+    transform: rotate(-12deg);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="search"], svg[data-icon="edit"]) {
+    transform: rotate(-10deg) scale(1.06);
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="bell"] {
+    animation: su-icon-ring 0.7s ease-in-out;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="sparkles"] {
+    animation: su-icon-twinkle 0.6s ease-in-out;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover svg[data-icon="trash"] {
+    animation: su-icon-shake 0.4s ease-in-out;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="eye"], svg[data-icon="eye-off"]) {
+    animation: su-icon-blink 0.45s ease-in-out;
+  }
+  :is(a, button, [role="button"], [role="menuitem"]):hover :is(svg[data-icon="play"], svg[data-icon="play-circle"], svg[data-icon="check-circle"], svg[data-icon="user-plus"], svg[data-icon="camera"], svg[data-icon="qr-code"], svg[data-icon="copy"], svg[data-icon="printer"], svg[data-icon="mail"], svg[data-icon="filter"]) {
+    translate: 0 0;
+    transform: scale(1.08);
+  }
+  #portal-sidebar a:hover svg[data-icon] {
+    translate: 0 0;
+    transform: scale(1.08);
+  }
+  #portal-sidebar a:hover .nav-label {
+    translate: calc(2px * var(--motion-dir)) 0;
+  }
+  :is(a, button, [role="button"], [role="menuitem"], .group):hover .icon-tile {
+    transform: translateY(-2px) rotate(-5deg) scale(1.05);
+    box-shadow: var(--card-shadow);
+  }
+  .group:hover .stat-icon {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  .group:hover svg[data-icon="trending-up"] {
+    translate: 1px -2px;
+  }
+  .group:hover svg[data-icon="trending-down"] {
+    translate: 1px 2px;
+  }
+  .group:hover .brand-shine::after {
+    transform: translateX(120%);
+    transition: transform 0.8s var(--motion-ease);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Keyboard focus: same feedback as hover, on every device. */
+:where(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon]:where(:not([data-icon^="chevron"], [data-icon="x"], [data-icon="check"], .icon-tile *, .stat-icon *)) {
+  translate: 0 -1.5px;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="arrow-right"] {
+  translate: calc(var(--motion-nudge) * var(--motion-dir)) 0;
+  animation: su-slide-through var(--motion-slow) var(--motion-ease);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="arrow-left"] {
+  translate: calc(var(--motion-nudge) * var(--motion-dir) * -1) 0;
+  animation: su-slide-through-back var(--motion-slow) var(--motion-ease);
+}
+.group:focus-visible :is(svg[data-icon="arrow-right"], svg[data-icon="chevron-right"]) {
+  translate: calc(var(--motion-nudge) * var(--motion-dir)) 0;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="chevron-right"] {
+  translate: calc(2px * var(--motion-dir)) 0;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="chevron-left"] {
+  translate: calc(-2px * var(--motion-dir)) 0;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="chevron-down"] {
+  translate: 0 1.5px;
+}
+:is(a, button, [role="button"], [role="menuitem"], .group):focus-visible svg[data-icon="arrow-up-right"] {
+  translate: calc(2px * var(--motion-dir)) -2px;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="arrow-up-right"], svg[data-icon="send"]) {
+  animation: su-slide-through-diagonal var(--motion-slow) var(--motion-ease);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="download"] {
+  animation: su-slide-through-down var(--motion-slow) var(--motion-ease);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="upload"] {
+  translate: 0 -1.5px;
+  animation: su-slide-through-up var(--motion-slow) var(--motion-ease);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="logout"], svg[data-icon="login"]) {
+  translate: 2px 0;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="plus"], svg[data-icon="x"]) {
+  transform: rotate(90deg);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="refresh"] {
+  transform: rotate(180deg);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="settings"], svg[data-icon="sun"]) {
+  transform: rotate(45deg);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="moon"], svg[data-icon="languages"], svg[data-icon="globe"]) {
+  transform: rotate(-12deg);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="search"], svg[data-icon="edit"]) {
+  transform: rotate(-10deg) scale(1.06);
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="bell"] {
+  animation: su-icon-ring 0.7s ease-in-out;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="sparkles"] {
+  animation: su-icon-twinkle 0.6s ease-in-out;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible svg[data-icon="trash"] {
+  animation: su-icon-shake 0.4s ease-in-out;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="eye"], svg[data-icon="eye-off"]) {
+  animation: su-icon-blink 0.45s ease-in-out;
+}
+:is(a, button, [role="button"], [role="menuitem"]):focus-visible :is(svg[data-icon="play"], svg[data-icon="play-circle"], svg[data-icon="check-circle"], svg[data-icon="user-plus"], svg[data-icon="camera"], svg[data-icon="qr-code"], svg[data-icon="copy"], svg[data-icon="printer"], svg[data-icon="mail"], svg[data-icon="filter"]) {
+  translate: 0 0;
+  transform: scale(1.08);
+}
+#portal-sidebar a:focus-visible svg[data-icon] {
+  translate: 0 0;
+  transform: scale(1.08);
+}
+#portal-sidebar a:focus-visible .nav-label {
+  translate: calc(2px * var(--motion-dir)) 0;
+}
+:is(a, button, [role="button"], [role="menuitem"], .group):focus-visible .icon-tile {
+  transform: translateY(-2px) rotate(-5deg) scale(1.05);
+  box-shadow: var(--card-shadow);
+}
+.group:focus-visible .stat-icon {
+  transform: rotate(-6deg) scale(1.06);
+}
+.group:focus-visible svg[data-icon="trending-up"] {
+  translate: 1px -2px;
+}
+.group:focus-visible svg[data-icon="trending-down"] {
+  translate: 1px 2px;
+}
+.group:focus-visible .brand-shine::after {
+  transform: translateX(120%);
+  transition: transform 0.8s var(--motion-ease);
+}
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Touch screens: no hover, so give a brief press response instead. */
+@media (hover: none) {
+  :is(a, button, [role="button"], [role="menuitem"]):active svg[data-icon] {
+    transform: scale(0.9);
+    transition-duration: var(--motion-fast);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* One-off cues and state changes                                           */
+/* ------------------------------------------------------------------------ */
+
+/* Notification bell rings once shortly after load. Separate keyframe name so
+   the hover ring can still play afterwards. */
+.icon-attention {
+  transform-origin: 50% 10%;
+  animation: su-icon-ring-intro 0.8s ease-in-out 1.2s;
+}
+
+/* Leading icons inside text fields light up while the field has focus. */
+div:has(> input:focus) > svg[data-icon] {
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+/* Animated checkbox (<Checkbox>): box presses, tick draws itself in. */
+.su-checkbox:checked {
+  animation: su-check-pop 0.3s var(--motion-ease-pop);
+}
+.su-check-tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.25s ease-out 0.05s;
+}
+.su-checkbox:checked + .su-check-tick path {
+  stroke-dashoffset: 0;
+}
+
+/* Click ripple on buttons (components/motion/ripple.ts). */
+.su-ripple-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.su-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  animation: su-ripple 0.55s var(--motion-ease) forwards;
+}
+
+/* Toggled-on pop (bookmark saved, role picked). */
+.icon-pop {
+  animation: su-icon-pop 0.45s var(--motion-ease-pop);
+}
+
+/* Sidebar: the newly active link's icon bounces once. */
+.nav-icon-bounce {
+  animation: su-nav-bounce 0.5s var(--motion-ease-pop);
+}
+
+/* Small count badges pop in. */
+.badge-pop {
+  animation: su-badge-pop 0.45s var(--motion-ease-pop) 0.3s backwards;
+}
+
+/* Empty states: the icon floats gently so the screen doesn't feel frozen. */
+.icon-float {
+  animation: su-float 3.2s ease-in-out infinite;
+}
+
+/* Brand mark: a light sweep across the logo on hover (trigger above). */
+.brand-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Keyframes                                                                */
+/* ------------------------------------------------------------------------ */
+
+@keyframes su-slide-through {
+  0% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(110%); opacity: 0; }
+  43% { transform: translateX(-110%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes su-slide-through-back {
+  0% { transform: translateX(0); opacity: 1; }
+  42% { transform: translateX(-110%); opacity: 0; }
+  43% { transform: translateX(110%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes su-slide-through-diagonal {
+  0% { transform: translate(0, 0); opacity: 1; }
+  42% { transform: translate(90%, -90%); opacity: 0; }
+  43% { transform: translate(-90%, 90%); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes su-slide-through-down {
+  0% { transform: translateY(0); opacity: 1; }
+  42% { transform: translateY(90%); opacity: 0; }
+  43% { transform: translateY(-90%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes su-slide-through-up {
+  0% { transform: translateY(0); opacity: 1; }
+  42% { transform: translateY(-90%); opacity: 0; }
+  43% { transform: translateY(90%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes su-icon-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(10deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+@keyframes su-icon-ring-intro {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(10deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+@keyframes su-icon-twinkle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(15deg) scale(1.1); }
+}
+
+@keyframes su-icon-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  50% { transform: rotate(6deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes su-icon-blink {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.1); }
+}
+
+@keyframes su-check-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
+@keyframes su-ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes su-icon-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35) rotate(-6deg); }
+  65% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes su-nav-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.22) rotate(-8deg); }
+  55% { transform: scale(0.95) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes su-badge-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes su-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Respect "reduce motion": nothing moves; color/underline changes remain. */
+@media (prefers-reduced-motion: reduce) {
+  svg[data-icon],
+  .nav-label,
+  .stat-icon,
+  .icon-pop,
+  .icon-tile,
+  .icon-float,
+  .icon-attention,
+  .nav-icon-bounce,
+  .badge-pop,
+  .su-checkbox {
+    translate: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .su-ripple-host,
+  .brand-shine::after {
+    display: none;
+  }
 }

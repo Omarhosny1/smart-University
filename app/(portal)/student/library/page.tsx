@@ -139,7 +139,10 @@ export default function LibraryPage() {
                       saved.has(book.id) && "text-gold",
                     )}
                   >
-                    <Icon name="bookmark" size={13} />
+                    {/* Re-keyed on toggle so the pop animation replays each time. */}
+                    <span key={saved.has(book.id) ? "on" : "off"} className={cn("inline-flex", saved.has(book.id) && "icon-pop")}>
+                      <Icon name="bookmark" size={13} fill={saved.has(book.id) ? "currentColor" : "none"} />
+                    </span>
                   </button>
                 </div>
                 <div className="relative">

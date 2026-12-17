@@ -1,9 +1,11 @@
-﻿"use client";
+"use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { AccessDenied } from "@/components/layout/access-denied";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { PageTransition } from "@/components/motion/page-transition";
 import { AssistantWidget } from "@/components/assistant/assistant-widget";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
@@ -97,13 +99,20 @@ export function PortalShellContent({
         {t("common.skipToContent")}
       </a>
 
-      {mobileOpen ? (
-        <div
-          className="fixed inset-0 z-40 bg-[#07101d]/55 backdrop-blur-[2px] lg:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      ) : null}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            key="sidebar-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 bg-[#07101d]/55 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+        ) : null}
+      </AnimatePresence>
 
       <Sidebar
         role={role}
@@ -179,7 +188,7 @@ export function PortalShellContent({
                     </Button>
                   </div>
                 ) : null}
-                {children}
+                <PageTransition routeKey={pathname}>{children}</PageTransition>
               </>
             )}
           </div>

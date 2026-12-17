@@ -1,4 +1,4 @@
-﻿import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { LuChevronDown, LuSearch } from "react-icons/lu";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import { cn } from "@/lib/cn";
@@ -117,9 +117,9 @@ export function SearchInput({
   ...props
 }: ComponentProps<"input"> & { wrapperClassName?: string }) {
   return (
-    <div className={cn("relative", wrapperClassName)}>
+    <div className={cn("group/search relative", wrapperClassName)}>
       <LuSearch
-        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground transition-[color,scale] duration-200 group-focus-within/search:scale-110 group-focus-within/search:text-primary"
         aria-hidden="true"
         strokeWidth={1.75}
       />
@@ -139,12 +139,22 @@ export function Checkbox({
       htmlFor={id}
       className={cn("flex cursor-pointer items-center gap-2.5 text-sm text-foreground", className)}
     >
-      <input
-        type="checkbox"
-        id={id}
-        className="h-4 w-4 cursor-pointer rounded accent-secondary"
-        {...props}
-      />
+      <span className="relative inline-flex h-4 w-4 shrink-0">
+        <input
+          type="checkbox"
+          id={id}
+          className="su-checkbox peer h-4 w-4 cursor-pointer appearance-none rounded border border-border-strong bg-surface transition-colors checked:border-secondary checked:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
+          {...props}
+        />
+        {/* Tick draws itself in when checked (see .su-check-tick in globals.css). */}
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          className="su-check-tick pointer-events-none absolute inset-0 h-4 w-4 text-white"
+        >
+          <path d="M4 8.5 6.8 11.2 12 5.4" pathLength={1} />
+        </svg>
+      </span>
       {label ? <span>{label}</span> : null}
     </label>
   );

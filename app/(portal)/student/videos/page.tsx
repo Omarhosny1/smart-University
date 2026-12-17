@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Modal } from "@/components/ui/dialog";

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -202,7 +202,10 @@ export default function StudentDashboardPage() {
                 <CardTitle>{t("common.courses")}</CardTitle>
                 <CardDescription>Fall 2026 · 15 {t("common.creditHours").toLowerCase()}</CardDescription>
               </div>
-              <ButtonLink href="/student/results" variant="ghost" size="sm">{t("common.viewAll")}</ButtonLink>
+              <ButtonLink href="/student/results" variant="ghost" size="sm">
+                {t("common.viewAll")}
+                <Icon name="arrow-right" size={13} className="rtl:rotate-180" />
+              </ButtonLink>
             </CardHeader>
             <CardContent className="divide-y divide-border p-0">
               {studentCourses.map((course) => (
@@ -233,7 +236,10 @@ export default function StudentDashboardPage() {
                 <CardTitle>{t("common.attendanceByCourse")}</CardTitle>
                 <CardDescription>Current semester rate per course.</CardDescription>
               </div>
-              <ButtonLink href="/student/attendance" variant="ghost" size="sm">{t("common.viewAll")}</ButtonLink>
+              <ButtonLink href="/student/attendance" variant="ghost" size="sm">
+                {t("common.viewAll")}
+                <Icon name="arrow-right" size={13} className="rtl:rotate-180" />
+              </ButtonLink>
             </CardHeader>
             <CardContent>
               <HBarList
@@ -281,7 +287,7 @@ export default function StudentDashboardPage() {
                 { href: "/student/videos", label: t("nav.videoSubmissions"), icon: "video" as const },
               ].map((item) => (
                 <Link key={item.href} href={item.href} className="group flex flex-col gap-2 rounded-lg border border-border bg-surface-muted/40 p-3 transition-colors hover:border-border-strong hover:bg-surface-muted">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-surface text-muted-foreground shadow-xs">
+                  <span className="icon-tile flex h-8 w-8 items-center justify-center rounded-md bg-surface text-muted-foreground shadow-xs group-hover:text-primary">
                     <Icon name={item.icon} size={15} />
                   </span>
                   <span className="text-[11px] font-medium leading-snug text-foreground">{item.label}</span>

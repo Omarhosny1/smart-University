@@ -24,7 +24,7 @@ export default function PreviousExamsPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     course: doctorCourses[0]?.code ?? "",
-    year: "2025â€“2026",
+    year: "2025–2026",
     term: "Fall",
     type: "final" as PreviousExam["type"],
     duration: "120 min",
@@ -55,7 +55,7 @@ export default function PreviousExamsPage() {
       type: form.type,
       duration: form.duration,
       questions: Number(form.questions) || 0,
-      fileSize: "â€”",
+      fileSize: "—",
       downloads: 0,
     };
     setExams((current) => [exam, ...current]);
@@ -142,7 +142,7 @@ export default function PreviousExamsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow={`${t("topbar.term")} Â· ${t("ui.academicYear")} 2025â€“2026`}
+        eyebrow={`${t("topbar.term")} Â· ${t("ui.academicYear")} 2025–2026`}
         title={t("page.doctor.previousExams.title")}
         description={t("page.doctor.previousExams.desc")}
         actions={

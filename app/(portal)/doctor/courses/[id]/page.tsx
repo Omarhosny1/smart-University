@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { use, useMemo } from "react";
@@ -58,7 +58,7 @@ export default function DoctorCourseDetailPage({ params }: { params: Promise<{ i
         description={t("common.noResultsDesc")}
         action={
           <ButtonLink href="/doctor/courses" variant="secondary">
-            <Icon name="arrow-left" size={15} />
+            <Icon name="arrow-left" size={15} className="rtl:rotate-180" />
             {t("common.back")}
           </ButtonLink>
         }
@@ -67,10 +67,10 @@ export default function DoctorCourseDetailPage({ params }: { params: Promise<{ i
   }
 
   const distribution = [
-    { label: "90â€“100", value: roster.filter((student) => student.grade >= 90).length },
-    { label: "80â€“89", value: roster.filter((student) => student.grade >= 80 && student.grade < 90).length },
-    { label: "70â€“79", value: roster.filter((student) => student.grade >= 70 && student.grade < 80).length },
-    { label: "60â€“69", value: roster.filter((student) => student.grade >= 60 && student.grade < 70).length },
+    { label: "90–100", value: roster.filter((student) => student.grade >= 90).length },
+    { label: "80–89", value: roster.filter((student) => student.grade >= 80 && student.grade < 90).length },
+    { label: "70–79", value: roster.filter((student) => student.grade >= 70 && student.grade < 80).length },
+    { label: "60–69", value: roster.filter((student) => student.grade >= 60 && student.grade < 70).length },
     { label: "< 60", value: roster.filter((student) => student.grade < 60).length },
   ];
 
@@ -140,7 +140,7 @@ export default function DoctorCourseDetailPage({ params }: { params: Promise<{ i
         href="/doctor/courses"
         className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <Icon name="arrow-left" size={13} />
+        <Icon name="arrow-left" size={13} className="rtl:rotate-180" />
         {t("page.doctor.courses.title")}
       </Link>
 

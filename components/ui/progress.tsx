@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "motion/react";
+import { easeOut } from "@/components/motion/presets";
 import { cn } from "@/lib/cn";
 
 type ProgressTone = "primary" | "secondary" | "success" | "warning" | "error" | "info" | "gold";
@@ -49,9 +53,12 @@ export function Progress({
           size === "sm" ? "h-1.5" : size === "lg" ? "h-3" : "h-2",
         )}
       >
-        <div
-          className={cn("h-full rounded-full transition-[width] duration-500", toneClasses[tone])}
-          style={{ width: `${clamped}%` }}
+        <motion.div
+          className={cn("h-full rounded-full", toneClasses[tone])}
+          initial={{ width: 0 }}
+          whileInView={{ width: `${clamped}%` }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: easeOut }}
         />
       </div>
     </div>
@@ -97,7 +104,7 @@ export function ProgressRing({
           strokeWidth={stroke}
           opacity={0.15}
         />
-        <circle
+        <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
@@ -105,8 +112,10 @@ export function ProgressRing({
           stroke={strokeColor}
           strokeWidth={stroke}
           strokeLinecap="round"
-          strokeDasharray={`${dash} ${circumference - dash}`}
-          className="transition-[stroke-dasharray] duration-700"
+          initial={{ strokeDasharray: `0 ${circumference}` }}
+          whileInView={{ strokeDasharray: `${dash} ${circumference - dash}` }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: easeOut }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">

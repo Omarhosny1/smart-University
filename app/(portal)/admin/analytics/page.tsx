@@ -46,7 +46,7 @@ export default function AdminAnalyticsPage() {
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t("ui.totalEnrollment")} value={enrollmentTrend.at(-1)?.value.toLocaleString("en-US") ?? "â€”"} icon="graduation-cap" tone="primary" trend={{ value: "+7.7%", positive: true }} hint={t("common.year")} />
+        <StatCard label={t("ui.totalEnrollment")} value={enrollmentTrend.at(-1)?.value.toLocaleString("en-US") ?? "—"} icon="graduation-cap" tone="primary" trend={{ value: "+7.7%", positive: true }} hint={t("common.year")} />
         <StatCard label={t("common.attendanceRate")} value={averageAttendance} unit="%" icon="check-circle" tone="success" trend={{ value: "+1.2%", positive: true }} hint={t("ui.lastMonth")} />
         <StatCard label={t("ui.totalUsers")} value={totalUsers.toLocaleString("en-US")} icon="users" tone="info" trend={{ value: "+4.2%", positive: true }} hint={t("ui.lastMonth")} />
         <StatCard label={t("ui.activeCourses")} value={adminCourses.filter((course) => course.status === "active").length} icon="library" tone="gold" />
@@ -57,7 +57,7 @@ export default function AdminAnalyticsPage() {
           <CardHeader>
             <div>
               <CardTitle>{t("ui.enrollmentTrend")}</CardTitle>
-              <CardDescription>2020â€“2026 Â· {t("ui.totalEnrollment")}</CardDescription>
+              <CardDescription>2020–2026 Â· {t("ui.totalEnrollment")}</CardDescription>
             </div>
             <Badge tone="success" dot>
               +7.7%

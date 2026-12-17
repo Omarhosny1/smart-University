@@ -237,7 +237,7 @@ export default function DoctorVideoAssignmentsPage() {
               </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <Field label={t("common.score")} hint="0 â€“ 100">
+              <Field label={t("common.score")} hint="0 – 100">
                 <Input type="number" min={0} max={100} value={score} onChange={(event) => setScore(event.target.value)} />
               </Field>
               <Field label={t("common.status")}>

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
@@ -120,7 +120,10 @@ export default function DoctorDashboardPage() {
                 <CardTitle>{t("common.courses")}</CardTitle>
                 <CardDescription>{t("page.doctor.courses.desc")}</CardDescription>
               </div>
-              <ButtonLink href="/doctor/courses" variant="ghost" size="sm">{t("common.viewAll")}</ButtonLink>
+              <ButtonLink href="/doctor/courses" variant="ghost" size="sm">
+                {t("common.viewAll")}
+                <Icon name="arrow-right" size={13} className="rtl:rotate-180" />
+              </ButtonLink>
             </CardHeader>
             <CardContent className="space-y-3">
               {doctorCourses.map((course) => (
@@ -184,7 +187,10 @@ export default function DoctorDashboardPage() {
                   <StatusBadge status={student.status} />
                 </div>
               ))}
-              <ButtonLink href="/doctor/courses" variant="ghost" size="sm" className="w-full">{t("common.viewAll")}</ButtonLink>
+              <ButtonLink href="/doctor/courses" variant="ghost" size="sm" className="w-full">
+                {t("common.viewAll")}
+                <Icon name="arrow-right" size={13} className="rtl:rotate-180" />
+              </ButtonLink>
             </CardContent>
           </Card>
 

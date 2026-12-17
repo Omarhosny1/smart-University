@@ -1,4 +1,4 @@
-﻿import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
@@ -28,7 +28,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     "border border-transparent bg-error text-on-error hover:opacity-90",
   accent:
     "border border-accent/25 bg-accent-soft text-accent-strong hover:border-accent/40",
-  link: "border border-transparent bg-transparent p-0 text-secondary underline-offset-4 hover:underline",
+  link: "link-underline border border-transparent bg-transparent p-0 text-secondary",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -49,7 +49,7 @@ export function buttonStyles({
   className?: string;
 } = {}) {
   return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-medium transition-[background-color,border-color,color,opacity] duration-150 disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg font-medium transition-[background-color,border-color,color,opacity,scale,background-size] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
     variant !== "link" && sizeClasses[size],
     variantClasses[variant],
     className,
@@ -72,6 +72,8 @@ export function Button({
     <button
       type={type}
       className={buttonStyles({ variant, size, className })}
+      // Opts into the click ripple (components/motion/ripple.ts).
+      data-ripple={variant === "link" ? undefined : ""}
       {...props}
     />
   );
@@ -94,5 +96,11 @@ export function ButtonLink({
   className,
   ...props
 }: ButtonLinkProps) {
-  return <Link className={buttonStyles({ variant, size, className })} {...props} />;
+  return (
+    <Link
+      className={buttonStyles({ variant, size, className })}
+      data-ripple={variant === "link" ? undefined : ""}
+      {...props}
+    />
+  );
 }

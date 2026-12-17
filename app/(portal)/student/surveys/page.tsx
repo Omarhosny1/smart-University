@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Badge } from "@/components/ui/badge";
@@ -228,7 +229,7 @@ export default function SurveysPage() {
                     type="button"
                     onClick={() => setAnswers((current) => ({ ...current, [step]: index }))}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-start text-xs transition-colors",
+                      "flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-start text-xs transition-[color,border-color,background-color,scale] active:scale-[0.99]",
                       checked
                         ? "border-primary bg-primary/[0.06] text-foreground"
                         : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -240,7 +241,14 @@ export default function SurveysPage() {
                         checked ? "border-primary" : "border-border-strong",
                       )}
                     >
-                      {checked ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
+                      {checked ? (
+                        <motion.span
+                          className="h-2 w-2 rounded-full bg-primary"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", stiffness: 600, damping: 18 }}
+                        />
+                      ) : null}
                     </span>
                     {t(label)}
                   </button>

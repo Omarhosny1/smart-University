@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,6 +8,7 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, Input } from "@/components/ui/input";
+import { IconSwap } from "@/components/motion/icon-swap";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { roleHome, roleLabelKey, roleProfiles, type Role } from "@/lib/nav";
 import { setStoredRole } from "@/lib/session";
@@ -98,7 +99,10 @@ export default function LoginPage() {
                       : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:bg-surface-muted/60",
                   )}
                 >
-                  <Icon name={option.icon} size={18} />
+                  {/* Re-keyed on selection so the pop replays when a role is picked. */}
+                  <span key={selected ? "on" : "off"} className={cn("inline-flex", selected && "icon-pop")}>
+                    <Icon name={option.icon} size={18} />
+                  </span>
                   <span>{t(option.labelKey)}</span>
                 </button>
               );
@@ -162,7 +166,7 @@ export default function LoginPage() {
                 className="absolute end-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
                 aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
               >
-                <Icon name={showPassword ? "eye-off" : "eye"} size={16} />
+                <IconSwap name={showPassword ? "eye-off" : "eye"} size={16} />
               </button>
             </div>
           </Field>
@@ -176,7 +180,7 @@ export default function LoginPage() {
             />
             <Link
               href="/forgot"
-              className="text-xs font-medium text-secondary underline-offset-4 hover:underline"
+              className="link-underline text-xs font-medium text-secondary"
             >
               {t("auth.forgot")}
             </Link>

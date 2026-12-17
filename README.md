@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart University
 
-## Getting Started
+An academic management portal for **students**, **faculty (doctors)** and **administrators**, built with Next.js (App Router), React 19, Tailwind CSS 4 and TypeScript. It supports English and Arabic (RTL), plus light and dark themes.
 
-First, run the development server:
+> This is a front-end prototype: all data comes from `lib/mock-data.ts` and there is no backend yet.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. You are redirected to `/login`. Pick a role (Student, Faculty or Administrator); demo credentials are filled in for you (password `demo1234`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | What it does                      |
+| --------------- | --------------------------------- |
+| `npm run dev`   | Start the dev server              |
+| `npm run build` | Production build                  |
+| `npm run start` | Serve the production build        |
+| `npm run lint`  | Run ESLint                        |
 
-## Learn More
+## Portals
 
-To learn more about Next.js, take a look at the following resources:
+- **Student** (`/student`): results, GPA, weekly/exam/midterm schedules, library, lectures, videos, assignments, attendance, surveys, notifications, AI assistant.
+- **Doctor** (`/doctor`): courses, lectures, sections, attendance with QR check-in, exam builder, exam results, previous exams, video assignments, notifications.
+- **Admin** (`/admin`): analytics, users, students, doctors, courses, departments, schedules, assistants, settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  (auth)/          login, forgot and reset password
+  (portal)/        student/, doctor/, admin/ route groups
+  layout.tsx       root layout, fonts, theme/locale boot script
+  globals.css      design tokens (colors, fonts, shadows) and Tailwind
+components/
+  ui/              reusable primitives (button, card, table, dialog, charts…)
+  layout/          shell, sidebar, topbar, command palette
+  providers/       theme, locale and toast providers
+  assistant/       AI assistant widget and page
+lib/
+  nav.ts           roles and per-role navigation
+  i18n.ts          English and Arabic strings
+  mock-data.ts     sample data used by every page
+  session.ts       client-side demo session
+```
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fonts (Plus Jakarta Sans, Newsreader, IBM Plex Sans Arabic) are self-hosted through `next/font`, exposed as CSS variables and wired up in `globals.css`.
+- Theme and language are saved in `localStorage` (`su-theme`, `su-locale`) and applied before the first paint to avoid a flash of the wrong theme.

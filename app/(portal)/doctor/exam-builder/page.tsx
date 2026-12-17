@@ -40,7 +40,7 @@ export default function ExamBuilderPage() {
   const [preview, setPreview] = useState(false);
   const [open, setOpen] = useState(false);
   const [settings, setSettings] = useState({
-    title: "Machine Learning â€” Midterm 2",
+    title: "Machine Learning — Midterm 2",
     course: "CS 431",
     duration: "90",
     instructions: "Answer all questions. The exam is closed-book. Calculators are not permitted.",
@@ -204,7 +204,7 @@ export default function ExamBuilderPage() {
                                 <span className="font-semibold text-foreground">
                                   {String.fromCharCode(65 + optionIndex)}.
                                 </span>
-                                {option || "â€”"}
+                                {option || "—"}
                               </div>
                             ))}
                           </div>
@@ -341,7 +341,7 @@ export default function ExamBuilderPage() {
             </Field>
           </div>
           <Field label={t("common.questions")} required>
-            <Textarea rows={3} value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} placeholder="Write the questionâ€¦" />
+            <Textarea rows={3} value={draft.text} onChange={(event) => setDraft({ ...draft, text: event.target.value })} placeholder="Write the question…" />
           </Field>
           {draft.type === "mcq" ? (
             <div className="grid gap-2">

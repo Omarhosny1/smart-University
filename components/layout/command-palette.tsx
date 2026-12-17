@@ -89,7 +89,7 @@ export function CommandPalette({
                     "flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-start transition-colors hover:bg-surface-muted focus-visible:outline-none",
                   )}
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground">
+                  <span className="icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground">
                     <Icon name={entry.icon} size={16} />
                   </span>
                   <span className="min-w-0 flex-1">

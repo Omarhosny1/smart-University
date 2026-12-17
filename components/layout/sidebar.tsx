@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
+import { spring } from "@/components/motion/presets";
 import { useLocale } from "@/components/providers/locale-provider";
 import { BrandLockup } from "@/components/layout/brand";
 import { Avatar } from "@/components/ui/avatar";
@@ -88,27 +90,35 @@ export function Sidebar({
                       className={cn(
                         "group relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150",
                         isActive
-                          ? "bg-white/10 text-white"
+                          ? "text-white"
                           : "text-sidebar-foreground/70 hover:bg-white/[0.055] hover:text-white",
                       )}
                     >
                       {isActive ? (
-                        <span
-                          className="absolute inset-y-1.5 start-0 w-[3px] rounded-full bg-gold"
+                        // Shared layoutId: the highlight glides to the new link on navigation.
+                        <motion.span
+                          layoutId="sidebar-active"
+                          transition={spring}
+                          className="absolute inset-0 rounded-lg bg-white/10"
                           aria-hidden="true"
-                        />
+                        >
+                          <span className="absolute inset-y-1.5 start-0 w-[3px] rounded-full bg-gold" />
+                        </motion.span>
                       ) : null}
-                      <Icon
-                        name={item.icon}
-                        size={17}
-                        className={cn(
-                          "shrink-0 transition-colors",
-                          isActive ? "text-gold" : "text-sidebar-muted/80 group-hover:text-sidebar-foreground",
-                        )}
-                      />
-                      <span className="min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
+                      {/* Re-keyed when the link becomes active so the bounce plays on arrival. */}
+                      <span key={isActive ? "on" : "off"} className={cn("relative inline-flex shrink-0", isActive && "nav-icon-bounce")}>
+                        <Icon
+                          name={item.icon}
+                          size={17}
+                          className={cn(
+                            "shrink-0 transition-colors",
+                            isActive ? "text-gold" : "text-sidebar-muted/80 group-hover:text-sidebar-foreground",
+                          )}
+                        />
+                      </span>
+                      <span className="nav-label relative min-w-0 flex-1 truncate">{t(item.labelKey)}</span>
                       {item.badge ? (
-                        <span className="numeric shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-gold">
+                        <span className="badge-pop numeric relative shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-gold">
                           {item.badge}
                         </span>
                       ) : null}

@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +14,7 @@ export function BrandMark({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] ring-1",
+        "brand-shine relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] ring-1",
         inverted
           ? "bg-white/[0.08] ring-white/15 shadow-[0_1px_2px_rgba(0,0,0,0.25),0_10px_24px_-12px_rgba(0,0,0,0.55)]"
           : "bg-white ring-slate-900/10 shadow-[0_1px_2px_rgba(15,23,42,0.08),0_8px_20px_-10px_rgba(15,23,42,0.28)] dark:bg-white/[0.06] dark:ring-white/12 dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_10px_24px_-10px_rgba(0,0,0,0.6)]",

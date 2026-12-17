@@ -61,7 +61,7 @@ export default function DoctorLecturesPage() {
       week: Number(form.week) || 1,
       type: form.type,
       date: "2026-12-12",
-      files: [{ name: "material.pdf", size: "â€”" }],
+      files: [{ name: "material.pdf", size: "—" }],
       published: false,
     };
     setMaterials((current) => [material, ...current]);
