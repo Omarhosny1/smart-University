@@ -1,4 +1,23 @@
-import type { ReactNode } from "react";
+﻿"use client";
+
+import { useMemo, type ReactNode } from "react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart as RBarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart as RLineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { cn } from "@/lib/cn";
 
 const palette = ["var(--secondary)", "var(--gold)", "var(--success)", "var(--info)", "var(--error)"];
@@ -30,123 +49,62 @@ export function LineChart({
   yMax?: number;
   className?: string;
 }) {
-  const width = 640;
-  const pad = { top: 14, right: 14, bottom: 28, left: 38 };
-  const plotW = width - pad.left - pad.right;
-  const plotH = height - pad.top - pad.bottom;
-  const allValues = series.flatMap((item) => item.values);
-  const max = yMax ?? Math.max(1, ...allValues) * 1.12;
-  const count = Math.max(labels.length, 1);
-  const xFor = (index: number) =>
-    pad.left + (count === 1 ? plotW / 2 : (index / (count - 1)) * plotW);
-  const yFor = (value: number) => pad.top + plotH - (Math.min(value, max) / max) * plotH;
-  const labelStep = Math.max(1, Math.ceil(count / 8));
+  const data = useMemo(
+    () =>
+      labels.map((label, i) => {
+        const row: Record<string, string | number> = { name: label };
+        series.forEach((s) => {
+          row[s.name] = s.values[i] ?? 0;
+        });
+        return row;
+      }),
+    [labels, series],
+  );
+  const single = series.length === 1;
 
   return (
     <figure className={cn("w-full", className)}>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="h-auto w-full"
-        aria-hidden="true"
-        preserveAspectRatio="none"
-      >
-        {[0, 0.25, 0.5, 0.75, 1].map((tick) => {
-          const y = pad.top + plotH - tick * plotH;
-          return (
-            <g key={tick}>
-              <line
-                x1={pad.left}
-                x2={width - pad.right}
-                y1={y}
-                y2={y}
-                stroke="var(--chart-grid)"
-                strokeWidth={1}
-                strokeDasharray={tick === 0 ? undefined : "3 5"}
+      <div style={{ width: "100%", height }}>
+        <ResponsiveContainer>
+          {single ? (
+            <AreaChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+              <defs>
+                <linearGradient id="lineFill0" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={series[0].color ?? palette[0]} stopOpacity={0.18} />
+                  <stop offset="100%" stopColor={series[0].color ?? palette[0]} stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 5" vertical={false} />
+              <XAxis dataKey="name" tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+              <YAxis tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} tickFormatter={formatTick} domain={[0, yMax ?? "auto"]} width={38} />
+              <Tooltip
+                cursor={{ stroke: "var(--chart-grid)" }}
+                contentStyle={{ borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface)", fontSize: 12 }}
+                formatter={(v) => [`${Number(v ?? 0)}${suffix}`, series[0].name]}
               />
-              <text
-                x={pad.left - 8}
-                y={y + 3.5}
-                textAnchor="end"
-                fontSize={10}
-                fill="var(--text-muted)"
-              >
-                {formatTick(tick * max)}
-              </text>
-            </g>
-          );
-        })}
-
-        {series.map((item, seriesIndex) => {
-          const color = item.color ?? palette[seriesIndex % palette.length];
-          const points = item.values.map((value, index) => `${xFor(index)},${yFor(value)}`);
-          const line = points.map((point, index) => `${index === 0 ? "M" : "L"}${point}`).join(" ");
-          const area =
-            series.length === 1 && points.length > 1
-              ? `M${xFor(0)},${pad.top + plotH} L${points.join(" L")} L${xFor(item.values.length - 1)},${pad.top + plotH} Z`
-              : null;
-          return (
-            <g key={item.name}>
-              {area ? <path d={area} fill={color} opacity={0.08} /> : null}
-              <path
-                d={line}
-                fill="none"
-                stroke={color}
-                strokeWidth={2.25}
-                strokeLinecap="round"
-                strokeLinejoin="round"
+              <Area type="monotone" dataKey={series[0].name} stroke={series[0].color ?? palette[0]} strokeWidth={2.25} fill="url(#lineFill0)" dot={{ r: 2.5, fill: "var(--surface)", strokeWidth: 1.75 }} activeDot={{ r: 4 }} isAnimationActive={true} animationDuration={700} />
+            </AreaChart>
+          ) : (
+            <RLineChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+              <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 5" vertical={false} />
+              <XAxis dataKey="name" tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+              <YAxis tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} tickFormatter={formatTick} domain={[0, yMax ?? "auto"]} width={38} />
+              <Tooltip
+                cursor={{ stroke: "var(--chart-grid)" }}
+                contentStyle={{ borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface)", fontSize: 12 }}
+                formatter={(v, name) => [`${Number(v ?? 0)}${suffix}`, String(name)]}
               />
-              {item.values.map((value, index) => (
-                <circle
-                  key={index}
-                  cx={xFor(index)}
-                  cy={yFor(value)}
-                  r={2.6}
-                  fill="var(--surface)"
-                  stroke={color}
-                  strokeWidth={1.75}
-                >
-                  <title>{`${labels[index] ?? ""}: ${value}${suffix}`}</title>
-                </circle>
+              <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "var(--text-muted)" }} />
+              {series.map((s, i) => (
+                <Line key={s.name} type="monotone" dataKey={s.name} stroke={s.color ?? palette[i % palette.length]} strokeWidth={2.25} dot={{ r: 2.5, fill: "var(--surface)", strokeWidth: 1.75 }} activeDot={{ r: 4 }} isAnimationActive={true} animationDuration={700} />
               ))}
-            </g>
-          );
-        })}
-
-        {labels.map((label, index) =>
-          index % labelStep === 0 || index === count - 1 ? (
-            <text
-              key={label + index}
-              x={xFor(index)}
-              y={height - 8}
-              textAnchor={
-                index === 0 ? "start" : index === count - 1 ? "end" : "middle"
-              }
-              fontSize={10}
-              fill="var(--text-muted)"
-            >
-              {label}
-            </text>
-          ) : null,
-        )}
-      </svg>
+            </RLineChart>
+          )}
+        </ResponsiveContainer>
+      </div>
       <figcaption className="sr-only">
-        {series
-          .map((item) => `${item.name}: ${item.values.join(", ")}${suffix}`)
-          .join(". ")}
+        {series.map((item) => `${item.name}: ${item.values.join(", ")}${suffix}`).join(". ")}
       </figcaption>
-      {series.length > 1 ? (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-          {series.map((item, index) => (
-            <span key={item.name} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: item.color ?? palette[index % palette.length] }}
-              />
-              {item.name}
-            </span>
-          ))}
-        </div>
-      ) : null}
     </figure>
   );
 }
@@ -166,86 +124,28 @@ export function BarChart({
   colors?: string[];
   className?: string;
 }) {
-  const width = 640;
-  const pad = { top: 18, right: 12, bottom: 30, left: 38 };
-  const plotW = width - pad.left - pad.right;
-  const plotH = height - pad.top - pad.bottom;
-  const max = Math.max(1, ...values) * 1.12;
-  const slot = plotW / Math.max(values.length, 1);
-  const barW = Math.min(34, slot * 0.54);
-  const yFor = (value: number) => pad.top + plotH - (value / max) * plotH;
-  const labelStep = Math.max(1, Math.ceil(values.length / 12));
-
+  const data = labels.map((label, i) => ({ name: label, value: values[i] ?? 0 }));
   return (
     <figure className={cn("w-full", className)}>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="h-auto w-full"
-        aria-hidden="true"
-        preserveAspectRatio="none"
-      >
-        {[0, 0.5, 1].map((tick) => {
-          const y = pad.top + plotH - tick * plotH;
-          return (
-            <g key={tick}>
-              <line
-                x1={pad.left}
-                x2={width - pad.right}
-                y1={y}
-                y2={y}
-                stroke="var(--chart-grid)"
-                strokeDasharray={tick === 0 ? undefined : "3 5"}
-              />
-              <text x={pad.left - 8} y={y + 3.5} textAnchor="end" fontSize={10} fill="var(--text-muted)">
-                {formatTick(tick * max)}
-              </text>
-            </g>
-          );
-        })}
-        {values.map((value, index) => {
-          const x = pad.left + slot * index + slot / 2;
-          const top = yFor(value);
-          const barHeight = Math.max(2, pad.top + plotH - top);
-          return (
-            <g key={index}>
-              <rect
-                x={x - barW / 2}
-                y={top}
-                width={barW}
-                height={barHeight}
-                rx={3}
-                fill={colors?.[index] ?? "var(--secondary)"}
-                opacity={0.92}
-              >
-                <title>{`${labels[index] ?? ""}: ${value}${suffix}`}</title>
-              </rect>
-              {values.length <= 10 ? (
-                <text
-                  x={x}
-                  y={top - 6}
-                  textAnchor="middle"
-                  fontSize={10}
-                  fontWeight={600}
-                  fill="var(--text)"
-                >
-                  {value}
-                </text>
-              ) : null}
-              {index % labelStep === 0 || index === values.length - 1 ? (
-                <text
-                  x={x}
-                  y={height - 9}
-                  textAnchor="middle"
-                  fontSize={10}
-                  fill="var(--text-muted)"
-                >
-                  {labels[index]}
-                </text>
-              ) : null}
-            </g>
-          );
-        })}
-      </svg>
+      <div style={{ width: "100%", height }}>
+        <ResponsiveContainer>
+          <RBarChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+            <CartesianGrid stroke="var(--chart-grid)" strokeDasharray="3 5" vertical={false} />
+            <XAxis dataKey="name" tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+            <YAxis tick={{ fontSize: 10, fill: "var(--text-muted)" }} tickLine={false} axisLine={false} tickFormatter={formatTick} width={38} />
+            <Tooltip
+              cursor={{ fill: "var(--surface-2)" }}
+              contentStyle={{ borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface)", fontSize: 12 }}
+              formatter={(v) => [`${Number(v ?? 0)}${suffix}`, ""]}
+            />
+            <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={40} isAnimationActive={true} animationDuration={700}>
+              {data.map((_, i) => (
+                <Cell key={i} fill={colors?.[i] ?? "var(--secondary)"} fillOpacity={0.92} />
+              ))}
+            </Bar>
+          </RBarChart>
+        </ResponsiveContainer>
+      </div>
       <figcaption className="sr-only">
         {values.map((value, index) => `${labels[index]}: ${value}${suffix}`).join(". ")}
       </figcaption>
@@ -331,54 +231,42 @@ export function DonutChart({
   className?: string;
 }) {
   const total = segments.reduce((sum, item) => sum + item.value, 0);
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  let offset = 0;
+  const data = segments.map((s, i) => ({ name: s.label, value: s.value, fill: s.color ?? palette[i % palette.length] }));
+  const inner = Math.max(10, size / 2 - stroke);
+  const outer = size / 2;
 
   return (
     <div className={cn("flex flex-col items-center gap-4", className)}>
       <div className="relative" style={{ width: size, height: size }}>
-        <svg
-          width={size}
-          height={size}
-          viewBox={`0 0 ${size} ${size}`}
-          className="-rotate-90"
-          role="img"
-          aria-label={segments
-            .map((item) => `${item.label}: ${item.value}${total ? ` (${Math.round((item.value / total) * 100)}%)` : ""}`)
-            .join(", ")}
-        >
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="var(--surface-3)"
-            strokeWidth={stroke}
-          />
-          {total > 0
-            ? segments.map((segment, index) => {
-                const length = (segment.value / total) * circumference;
-                const dash = `${length} ${circumference - length}`;
-                const circle = (
-                  <circle
-                    key={segment.label}
-                    cx={size / 2}
-                    cy={size / 2}
-                    r={radius}
-                    fill="none"
-                    stroke={segment.color ?? palette[index % palette.length]}
-                    strokeWidth={stroke}
-                    strokeDasharray={dash}
-                    strokeDashoffset={-offset}
-                  />
-                );
-                offset += length;
-                return circle;
-              })
-            : null}
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <ResponsiveContainer width={size} height={size}>
+          <PieChart>
+            <Pie
+              data={data}
+              dataKey="value"
+              cx="50%"
+              cy="50%"
+              innerRadius={inner}
+              outerRadius={outer}
+              startAngle={90}
+              endAngle={-270}
+              stroke="none"
+              isAnimationActive={true}
+              animationDuration={700}
+            >
+              {data.map((entry) => (
+                <Cell key={entry.name} fill={entry.fill} />
+              ))}
+            </Pie>
+            <Tooltip
+              contentStyle={{ borderRadius: 10, border: "1px solid var(--border)", background: "var(--surface)", fontSize: 12 }}
+              formatter={(v, name) => {
+                const n = Number(v ?? 0);
+                return [total ? `${n} (${Math.round((n / total) * 100)}%)` : n, String(name)];
+              }}
+            />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
           {centerValue ? (
             <span className="numeric text-xl font-semibold tracking-tight text-foreground">{centerValue}</span>
           ) : null}
@@ -413,3 +301,4 @@ export function DonutChart({
     </div>
   );
 }
+

@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <DashboardHeader
-        context={`${t("topbar.term")} • ${t("ui.overview")}`}
+        context={`${t("topbar.term")} · ${t("ui.overview")}`}
         title={t("page.admin.dashboard.title")}
         description={t("page.admin.dashboard.desc")}
         actions={
@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <div>
               <CardTitle>{t("ui.enrollmentTrend")}</CardTitle>
-              <CardDescription>{t("ui.platformActivity")} • 2020–2026</CardDescription>
+              <CardDescription>{t("ui.platformActivity")} · 2020–2026</CardDescription>
             </div>
             <Badge tone="success" dot>+7.7%</Badge>
           </CardHeader>
@@ -140,7 +140,7 @@ export default function AdminDashboardPage() {
           <CardHeader>
             <div>
               <CardTitle>{t("ui.roleDistribution")}</CardTitle>
-              <CardDescription>{t("ui.totalUsers")} • {totalUsers.toLocaleString("en-US")}</CardDescription>
+              <CardDescription>{t("ui.totalUsers")} · {totalUsers.toLocaleString("en-US")}</CardDescription>
             </div>
           </CardHeader>
           <CardContent>
@@ -193,7 +193,7 @@ export default function AdminDashboardPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] leading-snug text-foreground">
-                      <span className="font-medium">{entry.actor}</span> • {entry.action}
+                      <span className="font-medium">{entry.actor}</span> · {entry.action}
                     </p>
                     <p className="truncate text-[10px] text-muted-foreground">{entry.target}</p>
                   </div>

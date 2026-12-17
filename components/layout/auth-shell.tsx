@@ -45,7 +45,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
         <footer className="flex flex-col gap-2 border-t border-border/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p className="text-[10px] text-muted-foreground">
-            Ac 2026 {t("app.name")}
+            ? 2026 {t("app.name")}
           </p>
           <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
             <Icon name="lock" size={12} />
@@ -65,10 +65,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
           aria-hidden="true"
         />
         <div className="relative z-10 flex h-full flex-col justify-between gap-10 p-10 xl:p-14">
-          <div className="flex items-center gap-3">
-            <BrandMark size={40} />
+          <div className="flex items-center gap-3.5">
+            <BrandMark size={46} inverted />
             <div>
-              <p className="text-[12px] font-semibold tracking-tight text-white">
+              <p className="text-[13px] font-semibold tracking-tight text-white">
                 {t("app.name")}
               </p>
               <p className="text-[9px] font-medium uppercase tracking-[0.18em] text-sidebar-muted">
@@ -94,11 +94,11 @@ export function AuthShell({ children }: { children: ReactNode }) {
             <ul className="mt-8 space-y-3.5">
               {features.map((feature) => (
                 <li key={feature.title} className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-gold">
-                    <Icon name={feature.icon} size={16} />
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold">
+                    <Icon name={feature.icon} size={18} />
                   </span>
-                  <div>
-                    <p className="text-[12px] font-semibold text-white">{feature.title}</p>
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold text-white">{feature.title}</p>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-sidebar-muted">
                       {feature.description}
                     </p>
@@ -108,22 +108,17 @@ export function AuthShell({ children }: { children: ReactNode }) {
             </ul>
           </div>
 
-          <div>
-            <div className="grid grid-cols-3 divide-x divide-white/10 rounded-xl border border-white/10 bg-white/[0.035] backdrop-blur-sm">
-              {stats.map((stat) => (
-                <div key={stat.label} className="px-4 py-3.5">
-                  <p className="numeric text-xl font-semibold tracking-tight text-white">
-                    {stat.value}
-                  </p>
-                  <p className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-sidebar-muted">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 max-w-md text-[10px] leading-relaxed text-sidebar-muted/60">
-              {t("common.demoNote")}
-            </p>
+          <div className="grid grid-cols-3 gap-6 border-t border-white/10 pt-6">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p className="numeric text-[20px] font-semibold tracking-tight text-white">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.14em] text-sidebar-muted">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </aside>

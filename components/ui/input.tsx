@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from "react";
+﻿import type { ComponentProps, ReactNode } from "react";
+import { LuChevronDown, LuSearch } from "react-icons/lu";
 import { Switch as SwitchPrimitive } from "@/components/ui/switch";
 import { cn } from "@/lib/cn";
 
@@ -101,18 +102,11 @@ export function Select({
       >
         {children}
       </select>
-      <svg
+      <LuChevronDown
         className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
         aria-hidden="true"
-      >
-        <polyline points="6 9 12 15 18 9" />
-      </svg>
+        strokeWidth={1.75}
+      />
     </div>
   );
 }
@@ -124,19 +118,11 @@ export function SearchInput({
 }: ComponentProps<"input"> & { wrapperClassName?: string }) {
   return (
     <div className={cn("relative", wrapperClassName)}>
-      <svg
+      <LuSearch
         className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
         aria-hidden="true"
-      >
-        <circle cx="11" cy="11" r="7" />
-        <line x1="16.5" y1="16.5" x2="21" y2="21" />
-      </svg>
+        strokeWidth={1.75}
+      />
       <Input className={cn("ps-9", className)} type="search" {...props} />
     </div>
   );

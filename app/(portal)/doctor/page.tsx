@@ -37,7 +37,7 @@ export default function DoctorDashboardPage() {
   return (
     <div className="space-y-6">
       <DashboardHeader
-        context={`${t("topbar.term")} • ${t("topbar.week")}`}
+        context={`${t("topbar.term")} · ${t("topbar.week")}`}
         title={t("page.doctor.dashboard.title")}
         description={t("page.doctor.dashboard.desc")}
         actions={
@@ -75,9 +75,9 @@ export default function DoctorDashboardPage() {
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-success">{t("common.live")} • {t("ui.session")}</p>
-                    <p className="mt-1 text-[15px] font-semibold text-foreground">{live.code} • {live.course}</p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">{formatDate(live.date, locale)} • {live.time} • {live.room}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-success">{t("common.live")} · {t("ui.session")}</p>
+                    <p className="mt-1 text-[15px] font-semibold text-foreground">{live.code} · {live.course}</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">{formatDate(live.date, locale)} · {live.time} · {live.room}</p>
                   </div>
                 </div>
                 <div className="flex gap-2 sm:shrink-0">
@@ -92,7 +92,7 @@ export default function DoctorDashboardPage() {
             <CardHeader>
               <div>
                 <CardTitle>{t("common.today")}</CardTitle>
-                <CardDescription>{formatDate("2026-12-12", locale)} • {todaySections.length} sessions</CardDescription>
+                <CardDescription>{formatDate("2026-12-12", locale)} · {todaySections.length} sessions</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="p-0">
@@ -104,8 +104,8 @@ export default function DoctorDashboardPage() {
                       <p className="text-[10px] text-muted-foreground">{section.time.split("-")[1]}</p>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] font-medium text-foreground">{section.code} • {section.name}</p>
-                      <p className="truncate text-[10px] text-muted-foreground">{section.room} • {section.students} {t("common.students").toLowerCase()}</p>
+                      <p className="truncate text-[12px] font-medium text-foreground">{section.code} · {section.name}</p>
+                      <p className="truncate text-[10px] text-muted-foreground">{section.room} · {section.students} {t("common.students").toLowerCase()}</p>
                     </div>
                     <Badge tone="neutral">{section.attendance}%</Badge>
                   </div>
@@ -127,9 +127,9 @@ export default function DoctorDashboardPage() {
                 <div key={course.id} className="rounded-lg border border-border p-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[12px] font-semibold text-foreground">{course.code} • {course.title}</p>
+                      <p className="text-[12px] font-semibold text-foreground">{course.code} · {course.title}</p>
                       <p className="mt-0.5 text-[10px] text-muted-foreground">
-                        {course.sections} {t("common.sections").toLowerCase()} • {course.lectures} {t("common.lectures").toLowerCase()} • {course.room}
+                        {course.sections} {t("common.sections").toLowerCase()} · {course.lectures} {t("common.lectures").toLowerCase()} · {course.room}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -179,7 +179,7 @@ export default function DoctorDashboardPage() {
                   <Avatar name={student.name} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[11px] font-medium text-foreground">{student.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{student.course} • {student.attendance}% {t("common.attendance").toLowerCase()}</p>
+                    <p className="text-[10px] text-muted-foreground">{student.course} · {student.attendance}% {t("common.attendance").toLowerCase()}</p>
                   </div>
                   <StatusBadge status={student.status} />
                 </div>
@@ -204,7 +204,7 @@ export default function DoctorDashboardPage() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[11px] font-medium text-foreground">{review.student}</p>
-                    <p className="truncate text-[10px] text-muted-foreground">{review.assignment} • {review.duration}</p>
+                    <p className="truncate text-[10px] text-muted-foreground">{review.assignment} · {review.duration}</p>
                   </div>
                   <span className="text-[10px] text-muted-foreground">{review.submitted}</span>
                 </div>

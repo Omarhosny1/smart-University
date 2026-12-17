@@ -1,5 +1,15 @@
-"use client";
+﻿"use client";
 
+import {
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type SortingState,
+} from "@tanstack/react-table";
 import { useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -55,50 +65,50 @@ export function DataTable<T>({
   onRowClick,
 }: DataTableProps<T>) {
   const { t } = useLocale();
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<{ key: string; dir: "asc" | "desc" } | null>(
-    initialSort ?? null,
+  const [globalFilter, setGlobalFilter] = useState("");
+  const [sorting, setSorting] = useState<SortingState>(
+    initialSort ? [{ id: initialSort.key, desc: initialSort.dir === "desc" }] : [],
   );
-  const [page, setPage] = useState(1);
 
-  const filtered = useMemo(() => {
-    if (!getSearchText || !query.trim()) return data;
-    const needle = query.trim().toLowerCase();
-    return data.filter((row) => getSearchText(row).toLowerCase().includes(needle));
-  }, [data, getSearchText, query]);
+  const tanstackColumns = useMemo<ColumnDef<T, unknown>[]>(
+    () =>
+      columns.map((col) => ({
+        id: col.key,
+        header: () => col.header,
+        accessorFn: col.sortValue ? (row: T) => col.sortValue!(row) : () => "",
+        enableSorting: Boolean(col.sortable && col.sortValue),
+        cell: ({ row }) => col.render(row.original),
+        meta: { className: col.className, headerClassName: col.headerClassName, align: col.align },
+      })),
+    [columns],
+  );
 
-  const sorted = useMemo(() => {
-    if (!sort) return filtered;
-    const column = columns.find((item) => item.key === sort.key);
-    if (!column?.sortValue) return filtered;
-    const copy = [...filtered];
-    copy.sort((a, b) => {
-      const left = column.sortValue!(a);
-      const right = column.sortValue!(b);
-      if (typeof left === "number" && typeof right === "number") {
-        return sort.dir === "asc" ? left - right : right - left;
-      }
-      return sort.dir === "asc"
-        ? String(left).localeCompare(String(right))
-        : String(right).localeCompare(String(left));
-    });
-    return copy;
-  }, [columns, filtered, sort]);
+  const table = useReactTable({
+    data,
+    columns: tanstackColumns,
+    state: { sorting, globalFilter },
+    onSortingChange: setSorting,
+    onGlobalFilterChange: setGlobalFilter,
+    globalFilterFn: (row, _columnId, filterValue: string) => {
+      if (!getSearchText) return true;
+      const needle = String(filterValue).trim().toLowerCase();
+      if (!needle) return true;
+      return getSearchText(row.original).toLowerCase().includes(needle);
+    },
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    initialState: { pagination: { pageSize } },
+    getRowId: (row) => getRowKey(row),
+    autoResetPageIndex: true,
+  });
 
-  const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
-  const currentPage = Math.min(page, pageCount);
-  const start = (currentPage - 1) * pageSize;
-  const rows = sorted.slice(start, start + pageSize);
-
-  const toggleSort = (key: string) => {
-    setPage(1);
-    setSort((current) => {
-      if (current?.key !== key) return { key, dir: "asc" };
-      if (current.dir === "asc") return { key, dir: "desc" };
-      return null;
-    });
-  };
-
+  const rows = table.getRowModel().rows;
+  const filteredCount = table.getFilteredRowModel().rows.length;
+  const { pageIndex, pageSize: currentPageSize } = table.getState().pagination;
+  const pageCount = Math.max(1, table.getPageCount());
+  const start = pageIndex * currentPageSize;
   const hasToolbar = searchable || Boolean(toolbar);
 
   return (
@@ -107,11 +117,8 @@ export function DataTable<T>({
         <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
           {searchable ? (
             <SearchInput
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setPage(1);
-              }}
+              value={globalFilter}
+              onChange={(event) => setGlobalFilter(event.target.value)}
               placeholder={searchPlaceholder ?? t("common.searchPlaceholder")}
               aria-label={searchPlaceholder ?? t("common.search")}
               wrapperClassName="w-full sm:max-w-xs"
@@ -137,77 +144,80 @@ export function DataTable<T>({
           <table className="w-full min-w-[640px] border-collapse text-sm">
             {caption ? <caption className="sr-only">{caption}</caption> : null}
             <thead>
-              <tr className="border-b border-border">
-                {columns.map((column) => {
-                  const isSorted = sort?.key === column.key;
-                  return (
-                    <th
-                      key={column.key}
-                      scope="col"
-                      aria-sort={
-                        isSorted ? (sort.dir === "asc" ? "ascending" : "descending") : undefined
-                      }
-                      className={cn(
-                        "whitespace-nowrap px-4 py-3 text-start text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground",
-                        column.align === "center" && "text-center",
-                        column.align === "end" && "text-end",
-                        column.headerClassName,
-                      )}
-                    >
-                      {column.sortable && column.sortValue ? (
-                        <button
-                          type="button"
-                          onClick={() => toggleSort(column.key)}
-                          className={cn(
-                            "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                            isSorted && "text-foreground",
-                          )}
-                        >
-                          {column.header}
-                          <Icon
-                            name={
-                              isSorted
-                                ? sort.dir === "asc"
-                                  ? "chevron-up"
-                                  : "chevron-down"
-                                : "chevrons-up-down"
-                            }
-                            size={13}
-                            className="opacity-60"
-                          />
-                        </button>
-                      ) : (
-                        column.header
-                      )}
-                    </th>
-                  );
-                })}
-              </tr>
+              {table.getHeaderGroups().map((headerGroup) => (
+                <tr key={headerGroup.id} className="border-b border-border">
+                  {headerGroup.headers.map((header) => {
+                    const meta = header.column.columnDef.meta as
+                      | { className?: string; headerClassName?: string; align?: "start" | "center" | "end" }
+                      | undefined;
+                    const canSort = header.column.getCanSort();
+                    const sorted = header.column.getIsSorted();
+                    return (
+                      <th
+                        key={header.id}
+                        scope="col"
+                        aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
+                        className={cn(
+                          "whitespace-nowrap px-4 py-3 text-start text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground",
+                          meta?.align === "center" && "text-center",
+                          meta?.align === "end" && "text-end",
+                          meta?.headerClassName,
+                        )}
+                      >
+                        {canSort ? (
+                          <button
+                            type="button"
+                            onClick={header.column.getToggleSortingHandler()}
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                              sorted && "text-foreground",
+                            )}
+                          >
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                            <Icon
+                              name={sorted === "asc" ? "chevron-up" : sorted === "desc" ? "chevron-down" : "chevrons-up-down"}
+                              size={13}
+                              className="opacity-60"
+                            />
+                          </button>
+                        ) : (
+                          flexRender(header.column.columnDef.header, header.getContext())
+                        )}
+                      </th>
+                    );
+                  })}
+                </tr>
+              ))}
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr
-                  key={getRowKey(row)}
-                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  key={row.id}
+                  onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                   className={cn(
                     "border-b border-border last:border-0 transition-colors hover:bg-surface-muted",
                     onRowClick && "cursor-pointer",
                   )}
                 >
-                  {columns.map((column) => (
-                    <td
-                      key={column.key}
-                      className={cn(
-                        "px-4 align-middle ",
-                        dense ? "py-2.5" : "py-3.5",
-                        column.align === "center" && "text-center",
-                        column.align === "end" && "text-end",
-                        column.className,
-                      )}
-                    >
-                      {column.render(row)}
-                    </td>
-                  ))}
+                  {row.getVisibleCells().map((cell) => {
+                    const meta = cell.column.columnDef.meta as
+                      | { className?: string; headerClassName?: string; align?: "start" | "center" | "end" }
+                      | undefined;
+                    return (
+                      <td
+                        key={cell.id}
+                        className={cn(
+                          "px-4 align-middle",
+                          dense ? "py-2.5" : "py-3.5",
+                          meta?.align === "center" && "text-center",
+                          meta?.align === "end" && "text-end",
+                          meta?.className,
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>
@@ -215,34 +225,34 @@ export function DataTable<T>({
         </div>
       )}
 
-      {sorted.length > pageSize ? (
+      {filteredCount > currentPageSize ? (
         <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-4 py-3 sm:flex-row">
           <p className="text-xs text-muted-foreground">
             {t("common.showing")} <span className="numeric font-medium text-foreground">{start + 1}</span>
             {"–"}
             <span className="numeric font-medium text-foreground">
-              {Math.min(start + pageSize, sorted.length)}
+              {Math.min(start + currentPageSize, filteredCount)}
             </span>{" "}
-            {t("common.of")} <span className="numeric font-medium text-foreground">{sorted.length}</span>
+            {t("common.of")} <span className="numeric font-medium text-foreground">{filteredCount}</span>
           </p>
           <div className="flex items-center gap-1">
             <Button
               variant="ghost"
               size="icon-sm"
-              onClick={() => setPage((value) => Math.max(1, value - 1))}
-              disabled={currentPage === 1}
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
               aria-label={t("common.previous")}
             >
               <Icon name="chevron-left" size={16} className="rtl:rotate-180" />
             </Button>
             <span className="numeric px-2 text-xs text-muted-foreground">
-              {currentPage} / {pageCount}
+              {pageIndex + 1} / {pageCount}
             </span>
             <Button
               variant="ghost"
               size="icon-sm"
-              onClick={() => setPage((value) => Math.min(pageCount, value + 1))}
-              disabled={currentPage === pageCount}
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
               aria-label={t("common.next")}
             >
               <Icon name="chevron-right" size={16} className="rtl:rotate-180" />

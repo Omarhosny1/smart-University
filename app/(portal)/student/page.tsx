@@ -36,7 +36,7 @@ export default function StudentDashboardPage() {
             <div className="border-b border-border px-6 py-5 sm:px-7">
               <p className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-strong">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-                {t("topbar.term")} • {t("topbar.week")}
+                {t("topbar.term")} · {t("topbar.week")}
               </p>
               <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
@@ -44,7 +44,7 @@ export default function StudentDashboardPage() {
                     {t("common.welcome")}, {firstName}.
                   </h1>
                   <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-muted-foreground">
-                    You are on track this semester with a 3.72 GPA. Three assessments are due in the next ten days.
+                    {t("page.student.dashboard.desc")}
                   </p>
                 </div>
                 <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-2.5 py-1 text-[10px] font-medium text-accent-strong">
@@ -108,7 +108,7 @@ export default function StudentDashboardPage() {
               </span>
             </div>
             <p className="mt-4 text-lg font-semibold tracking-tight text-foreground">Machine Learning</p>
-            <p className="mt-1 text-[11px] text-muted-foreground">CS 431 • {t("common.lecture")}</p>
+            <p className="mt-1 text-[11px] text-muted-foreground">CS 431 · {t("common.lecture")}</p>
 
             <div className="mt-5 space-y-3 text-[11px] text-muted-foreground">
               <div className="flex items-center gap-2.5">
@@ -116,8 +116,8 @@ export default function StudentDashboardPage() {
                   <Icon name="clock" size={14} />
                 </span>
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">Time</p>
-                  <p className="text-foreground">Sun • 10:00-11:30</p>
+                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">{t("common.time")}</p>
+                  <p className="text-foreground">Sun · 10:00-11:30</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -125,7 +125,7 @@ export default function StudentDashboardPage() {
                   <Icon name="map-pin" size={14} />
                 </span>
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">Location</p>
+                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">{t("common.location")}</p>
                   <p className="text-foreground">Hall B-204</p>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function StudentDashboardPage() {
                   <Icon name="user" size={14} />
                 </span>
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">Instructor</p>
+                  <p className="text-[9px] uppercase tracking-[0.08em] text-muted-foreground">{t("common.instructor")}</p>
                   <p className="text-foreground">Dr. Ahmed Hassan</p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function StudentDashboardPage() {
             <CardHeader>
               <div>
                 <CardTitle>{t("common.courses")}</CardTitle>
-                <CardDescription>Fall 2026 • 15 {t("common.creditHours").toLowerCase()}</CardDescription>
+                <CardDescription>Fall 2026 · 15 {t("common.creditHours").toLowerCase()}</CardDescription>
               </div>
               <ButtonLink href="/student/results" variant="ghost" size="sm">{t("common.viewAll")}</ButtonLink>
             </CardHeader>
@@ -213,7 +213,7 @@ export default function StudentDashboardPage() {
                       <Badge tone={course.points >= 3.7 ? "success" : course.points >= 3 ? "info" : "warning"}>{course.grade}</Badge>
                     </div>
                     <p className="mt-0.5 text-[10px] text-muted-foreground">
-                      {course.code} • {course.instructor} • {course.credits} {t("common.credits").toLowerCase()}
+                      {course.code} · {course.instructor} · {course.credits} {t("common.credits").toLowerCase()}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 sm:w-44">
@@ -238,7 +238,7 @@ export default function StudentDashboardPage() {
             <CardContent>
               <HBarList
                 items={attendanceSummary.map((item) => ({
-                  label: `${item.code} • ${item.course}`,
+                  label: `${item.code} · ${item.course}`,
                   value: item.rate,
                   hint: `${item.rate}%`,
                   tone: item.rate >= 90 ? "secondary" : item.rate >= 85 ? "primary" : "warning",
@@ -295,7 +295,7 @@ export default function StudentDashboardPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold text-foreground">{t("nav.academicResults")}</p>
-                  <p className="text-[10px] text-muted-foreground">PDF • updated Dec 9, 2026</p>
+                  <p className="text-[10px] text-muted-foreground">PDF · updated Dec 9, 2026</p>
                 </div>
                 <Button variant="secondary" size="sm" onClick={() => toast({ variant: "success", title: t("common.download"), description: "Transcript request prepared (demo)." })}>
                   {t("common.download")}

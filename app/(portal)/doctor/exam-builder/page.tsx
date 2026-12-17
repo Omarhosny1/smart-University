@@ -12,6 +12,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
+import { usePublishedExam } from "@/lib/exam-store";
 import { doctorCourses, initialExamQuestions, type ExamQuestion } from "@/lib/mock-data";
 
 const typeTone = {
@@ -19,6 +20,7 @@ const typeTone = {
   truefalse: "info",
   short: "gold",
   essay: "neutral",
+  file: "accent",
 } as const;
 
 const typeLabel: Record<ExamQuestion["type"], string> = {
@@ -26,11 +28,13 @@ const typeLabel: Record<ExamQuestion["type"], string> = {
   truefalse: "ui.trueFalse",
   short: "ui.shortAnswer",
   essay: "ui.essay",
+  file: "ui.fileUpload",
 };
 
 export default function ExamBuilderPage() {
   const { t } = useLocale();
   const { toast } = useToast();
+  const { publishExam } = usePublishedExam();
   const [questions, setQuestions] = useState<ExamQuestion[]>(initialExamQuestions);
   const [published, setPublished] = useState(false);
   const [preview, setPreview] = useState(false);
@@ -97,11 +101,22 @@ export default function ExamBuilderPage() {
 
   const publish = () => {
     if (questions.length === 0) return;
+    const course = doctorCourses.find((item) => item.code === settings.course)?.title ?? settings.course;
+    publishExam({
+      id: `exam-${Date.now()}`,
+      title: settings.title,
+      course,
+      code: settings.course,
+      instructions: settings.instructions,
+      durationMinutes: Number(settings.duration) || 90,
+      questions,
+      publishedAt: new Date().toISOString(),
+    });
     setPublished(true);
     toast({
       variant: "success",
       title: t("ui.publishExam"),
-      description: `${settings.title} Â· ${totalPoints} ${t("common.points").toLowerCase()}`,
+      description: `${settings.title} · ${totalPoints} ${t("common.points").toLowerCase()}`,
     });
   };
 
@@ -318,6 +333,7 @@ export default function ExamBuilderPage() {
                 <option value="truefalse">{t("ui.trueFalse")}</option>
                 <option value="short">{t("ui.shortAnswer")}</option>
                 <option value="essay">{t("ui.essay")}</option>
+                <option value="file">{t("ui.fileUpload")}</option>
               </Select>
             </Field>
             <Field label={t("common.points")}>
@@ -382,6 +398,11 @@ export default function ExamBuilderPage() {
                       {String.fromCharCode(65 + optionIndex)}. {option}
                     </div>
                   ))}
+                </div>
+              ) : question.type === "file" ? (
+                <div className="mt-2 flex items-center gap-2 rounded-md border border-dashed border-border-strong bg-surface-muted/30 px-2 py-2 text-[10px] text-muted-foreground">
+                  <Icon name="upload" size={14} />
+                  {t("ui.uploadAnswer")}
                 </div>
               ) : (
                 <div className="mt-2 h-10 rounded-md border border-dashed border-border-strong bg-surface-muted/30" />

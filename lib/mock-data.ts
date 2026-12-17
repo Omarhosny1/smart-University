@@ -790,7 +790,7 @@ export const previousExams: PreviousExam[] = [
 
 export interface ExamQuestion {
   id: string;
-  type: "mcq" | "truefalse" | "short" | "essay";
+  type: "mcq" | "truefalse" | "short" | "essay" | "file";
   text: string;
   points: number;
   options?: string[];

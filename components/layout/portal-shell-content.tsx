@@ -123,7 +123,7 @@ export function PortalShellContent({
           onSignOut={handleSignOut}
         />
 
-        <main id="portal-main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main id="portal-main" tabIndex={-1} className="flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
           <div className="mx-auto w-full max-w-[1440px] space-y-6">
             {!ready ? (
               <div className="space-y-6" aria-busy="true" aria-label={t("common.loading")}>

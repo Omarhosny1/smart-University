@@ -52,7 +52,7 @@ export default function LoginPage() {
       toast({
         variant: "success",
         title: t("auth.welcome"),
-        description: `${t(roleLabelKey[selectedRole])} • ${t(roleProfiles[selectedRole].portalKey)}`,
+        description: `${t(roleLabelKey[selectedRole])} · ${t(roleProfiles[selectedRole].portalKey)}`,
       });
       router.push(roleHome[selectedRole]);
     }, 450);

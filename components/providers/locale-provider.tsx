@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
@@ -8,7 +8,9 @@ import {
   useMemo,
   useState,
 } from "react";
-import { dictionary, getDictionary, type Locale } from "@/lib/i18n";
+import { I18nextProvider, useTranslation } from "react-i18next";
+import { i18n } from "@/lib/i18next";
+import type { Locale } from "@/lib/i18n";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -28,7 +30,8 @@ function applyLocale(locale: Locale) {
   root.dir = locale === "ar" ? "rtl" : "ltr";
 }
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
+function LocaleInner({ children }: { children: React.ReactNode }) {
+  const { t: tI18n, i18n: i18nInst } = useTranslation();
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
@@ -41,33 +44,29 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     const initial: Locale = stored === "ar" ? "ar" : "en";
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate persisted locale after mount to avoid SSR mismatch.
     setLocaleState(initial);
+    void i18nInst.changeLanguage(initial);
     applyLocale(initial);
-  }, []);
+  }, [i18nInst]);
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
-    applyLocale(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Locale still applies to the current session.
-    }
-  }, []);
+  const setLocale = useCallback(
+    (next: Locale) => {
+      setLocaleState(next);
+      void i18nInst.changeLanguage(next);
+      applyLocale(next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Locale still applies to the current session.
+      }
+    },
+    [i18nInst],
+  );
 
   const toggleLocale = useCallback(() => {
     setLocale(locale === "en" ? "ar" : "en");
   }, [locale, setLocale]);
 
-  const t = useCallback(
-    (key: string) => {
-      return (
-        getDictionary(locale)[key] ??
-        dictionary.en[key] ??
-        key
-      );
-    },
-    [locale],
-  );
+  const t = useCallback((key: string) => tI18n(key, { defaultValue: key }), [tI18n]);
 
   const value = useMemo(
     () => ({
@@ -81,6 +80,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
+}
+
+export function LocaleProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <I18nextProvider i18n={i18n}>
+      <LocaleInner>{children}</LocaleInner>
+    </I18nextProvider>
+  );
 }
 
 export function useLocale() {

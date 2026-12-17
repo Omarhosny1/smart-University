@@ -1,15 +1,24 @@
-﻿import type { Metadata } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Smart University — Academic Management Platform",
+    default: "Smart University - Academic Management Platform",
     template: "%s | Smart University",
   },
   description:
     "A unified academic management platform for students, faculty, and administrators.",
   applicationName: "Smart University",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1120" },
+  ],
 };
 
 const bootScript = `(function(){try{var l=localStorage.getItem("su-locale")==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";var t=localStorage.getItem("su-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t;}catch(e){}})();`;

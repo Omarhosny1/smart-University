@@ -91,6 +91,7 @@ export function Topbar({
             onClick={onOpenSearch}
             className="hidden h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs text-muted-foreground shadow-xs transition-colors hover:border-border-strong hover:text-foreground md:flex"
             aria-label={t("topbar.search")}
+            aria-keyshortcuts="Control+K Meta+K"
           >
             <Icon name="search" size={15} />
             <span>{t("topbar.search")}</span>

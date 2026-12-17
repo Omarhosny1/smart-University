@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { useLocale } from "@/components/providers/locale-provider";
@@ -19,14 +19,28 @@ import { cn } from "@/lib/cn";
 
 type Filter = "all" | "open" | "submitted" | "graded" | "overdue";
 
+const NOW = new Date("2026-12-12T12:00:00");
+
 function isOpen(status: StudentAssignment["status"]) {
   return status === "notStarted" || status === "inProgress";
 }
 
 function dueMeta(due: string) {
-  const diff = new Date(due).getTime() - new Date("2026-12-12T12:00:00").getTime();
+  const diff = new Date(due).getTime() - NOW.getTime();
   const hours = Math.round(diff / 3_600_000);
-  return { diff, hours };
+  const days = Math.round(diff / 86_400_000);
+  return { diff, hours, days };
+}
+
+function dueLabel(due: string, locale: string) {
+  const { diff, hours, days } = dueMeta(due);
+  const ar = locale === "ar";
+  if (diff < 0) {
+    const lateDays = Math.max(1, Math.abs(days));
+    return ar ? `متأخر بـ ${lateDays} يوم` : `${lateDays}d overdue`;
+  }
+  if (hours < 24) return ar ? `خلال ${Math.max(1, hours)} ساعة` : `Due in ${Math.max(1, hours)}h`;
+  return ar ? `خلال ${days} يوم` : `Due in ${days}d`;
 }
 
 function scoreFor(assignment: StudentAssignment, answers: Record<string, number>) {
@@ -36,6 +50,14 @@ function scoreFor(assignment: StudentAssignment, answers: Record<string, number>
   }
   return earned;
 }
+
+const statusOrder: Record<StudentAssignment["status"], number> = {
+  inProgress: 0,
+  notStarted: 1,
+  overdue: 2,
+  submitted: 3,
+  graded: 4,
+};
 
 export default function StudentAssignmentsPage() {
   const { t, locale } = useLocale();
@@ -52,16 +74,23 @@ export default function StudentAssignmentsPage() {
   const review = items.find((item) => item.id === reviewId) ?? null;
 
   const visible = useMemo(() => {
-    return items.filter((item) => {
-      const matchesCourse = course === "all" || item.code === course;
-      const matchesFilter =
-        filter === "all" ||
-        (filter === "open" && isOpen(item.status)) ||
-        (filter === "submitted" && item.status === "submitted") ||
-        (filter === "graded" && item.status === "graded") ||
-        (filter === "overdue" && item.status === "overdue");
-      return matchesCourse && matchesFilter;
-    });
+    return items
+      .filter((item) => {
+        const matchesCourse = course === "all" || item.code === course;
+        const matchesFilter =
+          filter === "all" ||
+          (filter === "open" && isOpen(item.status)) ||
+          (filter === "submitted" && item.status === "submitted") ||
+          (filter === "graded" && item.status === "graded") ||
+          (filter === "overdue" && item.status === "overdue");
+        return matchesCourse && matchesFilter;
+      })
+      .slice()
+      .sort((a, b) => {
+        const byStatus = statusOrder[a.status] - statusOrder[b.status];
+        if (byStatus !== 0) return byStatus;
+        return new Date(a.due).getTime() - new Date(b.due).getTime();
+      });
   }, [course, filter, items]);
 
   const stats = useMemo(() => {
@@ -72,13 +101,13 @@ export default function StudentAssignmentsPage() {
       ? Math.round(graded.reduce((sum, item) => sum + ((item.score ?? 0) / item.totalPoints) * 100, 0) / graded.length)
       : 0;
     const dueSoon = items.filter((item) => isOpen(item.status) && dueMeta(item.due).hours <= 72 && dueMeta(item.due).diff >= 0).length;
-    return { open, submitted, avg, dueSoon };
+    const completion = Math.round((items.filter((i) => i.status === "submitted" || i.status === "graded").length / Math.max(1, items.length)) * 100);
+    return { open, submitted, avg, dueSoon, completion };
   }, [items]);
 
   const openAttempt = (assignment: StudentAssignment) => {
     setReviewId(null);
     setActiveId(assignment.id);
-    setAnswers((current) => (current[`__init_${assignment.id}`] === undefined ? current : current));
     setItems((current) =>
       current.map((item) =>
         item.id === assignment.id && item.status === "notStarted" ? { ...item, status: "inProgress" } : item,
@@ -117,18 +146,31 @@ export default function StudentAssignmentsPage() {
   };
 
   const actionLabel = (assignment: StudentAssignment) => {
-    if (assignment.status === "graded" || assignment.status === "submitted") return t("ui.reviewAnswers");
-    if (assignment.status === "inProgress") return t("ui.continueQuiz");
-    if (assignment.status === "overdue") return t("common.viewDetails");
-    return t("ui.startQuiz");
+    if (assignment.status === "graded" || assignment.status === "submitted") return locale === "ar" ? "عرض النتيجة" : "View result";
+    if (assignment.status === "inProgress") return locale === "ar" ? "متابعة العمل" : "Continue work";
+    if (assignment.status === "overdue") return locale === "ar" ? "عرض التفاصيل" : "View details";
+    return locale === "ar" ? "ابدأ الواجب" : "Start assignment";
   };
+
+  const nextUp = useMemo(
+    () =>
+      items
+        .filter((item) => isOpen(item.status))
+        .slice()
+        .sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime())[0] ?? null,
+    [items],
+  );
 
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow={t("group.learning")}
-        title={t("page.student.assignments.title")}
-        description={t("page.student.assignments.desc")}
+        title={locale === "ar" ? "الواجبات" : "Assignments"}
+        description={
+          locale === "ar"
+            ? "اطّلع على ما هو مطلوب، وأكمل المهام المفتوحة، وراجِع نتائجك."
+            : "See what's due, keep working on open tasks, and check your results."
+        }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -136,6 +178,58 @@ export default function StudentAssignmentsPage() {
         <StatBlock icon="clock" label={t("ui.dueSoon")} value={stats.dueSoon} hint="72h" tone="warning" />
         <StatBlock icon="check-circle" label={t("common.submitted")} value={stats.submitted} hint={t("common.completed")} tone="info" />
         <StatBlock icon="award" label={t("common.average")} value={`${stats.avg}%`} hint={t("common.graded")} tone="success" />
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <Card>
+          <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("common.progress")}</p>
+              <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+                {locale === "ar" ? `${stats.completion}% من مهامك مكتملة` : `${stats.completion}% of your work is complete`}
+              </p>
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                {locale === "ar"
+                  ? `${stats.submitted} من ${items.length} مهام تم تسليمها · ${stats.open} ما زالت مفتوحة`
+                  : `${stats.submitted} of ${items.length} submitted · ${stats.open} still open`}
+              </p>
+            </div>
+            <div className="w-full sm:max-w-xs">
+              <Progress value={stats.completion} tone={stats.completion === 100 ? "success" : "secondary"} size="lg" showValue />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className={nextUp ? "border-secondary/25 bg-secondary/[0.03]" : ""}>
+          <CardContent className="flex items-start gap-4 p-5">
+            <span className={cn("mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", nextUp ? "bg-secondary/10 text-secondary" : "bg-success-soft text-success")}>
+              <Icon name={nextUp ? "timer" : "check-circle"} size={18} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                {locale === "ar" ? "المهمة التالية" : "Up next"}
+              </p>
+              {nextUp ? (
+                <>
+                  <p className="mt-1 truncate text-[13px] font-semibold text-foreground">{nextUp.title}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">
+                    {nextUp.code} · <span className={cn("font-medium", dueMeta(nextUp.due).hours <= 24 ? "text-warning" : "text-foreground")}>{dueLabel(nextUp.due, locale)}</span>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-1 text-[13px] font-medium text-foreground">{locale === "ar" ? "أنت على المسار الصحيح" : "You're all caught up"}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">{locale === "ar" ? "لا توجد مهام مفتوحة في الوقت الحالي." : "No open assignments right now."}</p>
+                </>
+              )}
+            </div>
+            {nextUp ? (
+              <Button size="sm" className="ms-auto shrink-0" onClick={() => openAttempt(nextUp)}>
+                {nextUp.status === "inProgress" ? (locale === "ar" ? "متابعة العمل" : "Continue work") : (locale === "ar" ? "ابدأ الواجب" : "Start assignment")}
+              </Button>
+            ) : null}
+          </CardContent>
+        </Card>
       </div>
 
       <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-card lg:flex-row lg:items-center lg:justify-between">
@@ -195,15 +289,17 @@ export default function StudentAssignmentsPage() {
           {visible.map((assignment) => {
             const meta = dueMeta(assignment.due);
             const urgent = isOpen(assignment.status) && meta.diff >= 0 && meta.hours <= 72;
+            const pastDue = assignment.status === "overdue" || (meta.diff < 0 && isOpen(assignment.status));
             const progress =
               assignment.status === "graded" || assignment.status === "submitted"
                 ? 100
                 : assignment.status === "inProgress"
-                  ? 45
+                  ? Math.round((assignment.questions.filter((q) => answers[q.id] !== undefined).length / Math.max(1, assignment.questions.length)) * 100)
                   : 0;
+            const scorePct = assignment.score !== undefined ? Math.round((assignment.score / assignment.totalPoints) * 100) : null;
             return (
-              <Card key={assignment.id} className="overflow-hidden">
-                <div className={cn("h-1 w-full", urgent ? "bg-warning" : isOpen(assignment.status) ? "bg-secondary" : "bg-border")} aria-hidden="true" />
+              <Card key={assignment.id} className={cn("overflow-hidden", urgent && "ring-1 ring-warning/20")}>
+                <div className={cn("h-1 w-full", pastDue ? "bg-error" : urgent ? "bg-warning" : isOpen(assignment.status) ? "bg-secondary" : assignment.status === "graded" ? "bg-success" : "bg-border")} aria-hidden="true" />
                 <CardHeader className="items-start gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -219,8 +315,13 @@ export default function StudentAssignmentsPage() {
                     </CardDescription>
                   </div>
                   <div className="shrink-0 rounded-lg border border-border bg-surface-muted/60 px-3 py-2 text-end">
-                    <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">{t("ui.totalPoints")}</p>
-                    <p className="numeric mt-0.5 text-lg font-semibold text-foreground">{assignment.totalPoints}</p>
+                    <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                      {assignment.status === "graded" && assignment.score !== undefined ? t("ui.assignmentScore") : t("ui.totalPoints")}
+                    </p>
+                    <p className="numeric mt-0.5 text-lg font-semibold text-foreground">
+                      {assignment.status === "graded" && assignment.score !== undefined ? `${assignment.score}/${assignment.totalPoints}` : assignment.totalPoints}
+                    </p>
+                    {scorePct !== null ? <p className="numeric text-[10px] text-muted-foreground">{scorePct}%</p> : null}
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
@@ -228,6 +329,15 @@ export default function StudentAssignmentsPage() {
                     <Meta icon="calendar" label={t("ui.dueDate")} value={formatDateTime(assignment.due, locale)} />
                     <Meta icon="clock" label={t("ui.timeLimit")} value={`${assignment.durationMinutes} ${t("common.minutes")}`} />
                     <Meta icon="clipboard-list" label={t("ui.questionsCount")} value={String(assignment.questions.length)} />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-muted/40 px-3 py-2 text-[11px]">
+                    <span className={cn("font-medium", pastDue ? "text-error" : urgent ? "text-warning" : "text-muted-foreground")}>
+                      {isOpen(assignment.status) || assignment.status === "overdue" ? dueLabel(assignment.due, locale) : t(`common.${assignment.status}`)}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {t("common.doctor")}: <span className="font-medium text-foreground">{assignment.instructor}</span>
+                    </span>
                   </div>
 
                   <div className="space-y-1.5">
@@ -243,30 +353,30 @@ export default function StudentAssignmentsPage() {
                     </div>
                     <Progress
                       value={assignment.status === "graded" && assignment.score !== undefined ? (assignment.score / assignment.totalPoints) * 100 : progress}
-                      tone={assignment.status === "graded" ? "success" : urgent ? "warning" : "secondary"}
+                      tone={assignment.status === "graded" ? "success" : pastDue ? "error" : urgent ? "warning" : "secondary"}
                       size="sm"
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                    <p className="text-[10px] text-muted-foreground">
-                      {t("common.doctor")}: <span className="font-medium text-foreground">{assignment.instructor}</span>
-                    </p>
+                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
+                    {isOpen(assignment.status) ? (
+                      <p className="me-auto text-[10px] text-muted-foreground">
+                        {assignment.questions.filter((q) => answers[q.id] !== undefined).length}/{assignment.questions.length} {t("common.completed").toLowerCase()}
+                      </p>
+                    ) : null}
                     <Button
                       variant={isOpen(assignment.status) ? "primary" : "secondary"}
                       size="sm"
                       onClick={() => {
-                        if (assignment.status === "graded" || assignment.status === "submitted") {
+                        if (assignment.status === "graded" || assignment.status === "submitted" || assignment.status === "overdue") {
                           setReviewId(assignment.id);
-                        } else if (assignment.status === "overdue") {
-                          toast({ variant: "info", title: assignment.title, description: t("ui.noAssignmentsDesc") });
                         } else {
                           openAttempt(assignment);
                         }
                       }}
                     >
                       <Icon
-                        name={assignment.status === "graded" || assignment.status === "submitted" ? "eye" : isOpen(assignment.status) ? "play-circle" : "info"}
+                        name={assignment.status === "graded" || assignment.status === "submitted" ? "eye" : isOpen(assignment.status) ? "play-circle" : "file-text"}
                         size={14}
                       />
                       {actionLabel(assignment)}
@@ -297,11 +407,11 @@ export default function StudentAssignmentsPage() {
                 /{active.questions.length} {t("common.completed").toLowerCase()}
               </div>
               <Button variant="secondary" onClick={() => setActiveId(null)}>
-                {t("common.cancel")}
+                {locale === "ar" ? "إلغاء" : "Cancel"}
               </Button>
               <Button onClick={submitAttempt}>
                 <Icon name="check-circle" size={15} />
-                {t("ui.submitQuiz")}
+                {locale === "ar" ? "إرسال الإجابات" : "Submit answers"}
               </Button>
             </>
           ) : undefined
@@ -309,13 +419,23 @@ export default function StudentAssignmentsPage() {
       >
         {active ? (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-info/25 bg-info-soft px-3 py-2.5 text-[11px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-2 rounded-lg border border-info/25 bg-info-soft px-3 py-2.5 text-[11px] text-muted-foreground">
               <Icon name="info" size={14} className="shrink-0 text-info" />
               <span>
                 {t("common.doctor")}: <span className="font-medium text-foreground">{active.instructor}</span>
               </span>
               <span className="text-border-strong">·</span>
               <span>{t("ui.dueDate")}: <span className="numeric font-medium text-foreground">{formatDateTime(active.due, locale)}</span></span>
+              <span className="text-border-strong">·</span>
+              <span>{locale === "ar" ? "أجب عن كل الأسئلة قبل الإرسال." : "Answer every question before submitting."}</span>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                <span>{t("common.progress")}</span>
+                <span className="numeric">{Math.round((active.questions.filter((q) => answers[q.id] !== undefined).length / Math.max(1, active.questions.length)) * 100)}%</span>
+              </div>
+              <Progress value={(active.questions.filter((q) => answers[q.id] !== undefined).length / Math.max(1, active.questions.length)) * 100} tone="secondary" size="sm" />
             </div>
 
             {active.questions.map((question, index) => {
@@ -374,7 +494,7 @@ export default function StudentAssignmentsPage() {
         size="lg"
         footer={
           <Button variant="secondary" onClick={() => setReviewId(null)}>
-            {t("common.close")}
+            {locale === "ar" ? "إغلاق" : "Close"}
           </Button>
         }
       >
@@ -389,6 +509,18 @@ export default function StudentAssignmentsPage() {
               <ResultPill label={t("ui.dueDate")} value={formatDateTime(review.due, locale)} />
             </div>
 
+            {(() => {
+              const hasAnyAnswer = review.questions.some((q) => answers[q.id] !== undefined);
+              if (!hasAnyAnswer) {
+                return (
+                  <div className="rounded-lg border border-border bg-surface-muted/50 px-3 py-2.5 text-[11px] text-muted-foreground">
+                    {locale === "ar" ? "لا توجد إجابات مسجلة في هذه الجلسة. يتم عرض الإجابات الصحيحة أدناه." : "No answers recorded in this session. Correct answers are shown below."}
+                  </div>
+                );
+              }
+              return null;
+            })()}
+
             {review.questions.map((question, index) => {
               const selected = answers[question.id];
               const isCorrect = selected === question.answer;
@@ -400,9 +532,9 @@ export default function StudentAssignmentsPage() {
                       <span className="me-2 text-muted-foreground">{index + 1}.</span>
                       {question.prompt}
                     </p>
-                    {review.status === "graded" ? (
-                      <Badge tone={isCorrect ? "success" : wasAnswered ? "error" : "warning"}>
-                        {isCorrect ? t("ui.correct") : wasAnswered ? t("ui.wrong") : t("ui.unanswered")}
+                    {review.status === "graded" && wasAnswered ? (
+                      <Badge tone={isCorrect ? "success" : "error"}>
+                        {isCorrect ? t("ui.correct") : t("ui.wrong")}
                       </Badge>
                     ) : null}
                   </div>
