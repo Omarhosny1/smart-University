@@ -45,11 +45,15 @@ export const navByRole: Record<Role, NavGroup[]> = {
     },
     {
       labelKey: "group.records",
-      items: [{ href: "/student/attendance", labelKey: "nav.attendance", icon: "check-square" }],
+      items: [
+        { href: "/student/attendance", labelKey: "nav.attendance", icon: "check-square" },
+        { href: "/student/military-education", labelKey: "nav.militaryEducation", icon: "shield" },
+      ],
     },
     {
       labelKey: "group.account",
       items: [
+        { href: "/student/complaints", labelKey: "nav.complaints", icon: "message-square" },
         { href: "/student/notifications", labelKey: "nav.notifications", icon: "bell", badge: 4 },
         { href: "/student/profile", labelKey: "nav.profile", icon: "user" },
       ],
@@ -127,7 +131,11 @@ export const navByRole: Record<Role, NavGroup[]> = {
     },
     {
       labelKey: "group.insights",
-      items: [{ href: "/admin/analytics", labelKey: "nav.analytics", icon: "activity" }],
+      items: [
+        { href: "/admin/analytics", labelKey: "nav.analytics", icon: "activity" },
+        { href: "/admin/military-education", labelKey: "nav.militaryEducation", icon: "shield" },
+        { href: "/admin/complaints", labelKey: "nav.complaints", icon: "message-square" },
+      ],
     },
     {
       labelKey: "group.system",

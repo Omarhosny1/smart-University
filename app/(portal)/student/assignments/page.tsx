@@ -173,7 +173,7 @@ export default function StudentAssignmentsPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatBlock icon="clipboard-list" label={t("common.open")} value={stats.open} hint={t("common.inProgress")} />
         <StatBlock icon="clock" label={t("ui.dueSoon")} value={stats.dueSoon} hint="72h" tone="warning" />
         <StatBlock icon="check-circle" label={t("common.submitted")} value={stats.submitted} hint={t("common.completed")} tone="info" />
@@ -182,58 +182,60 @@ export default function StudentAssignmentsPage() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card>
-          <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <CardContent className="flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("common.progress")}</p>
-              <p className="mt-1 text-lg font-semibold tracking-tight text-foreground">
+              <p className="mt-1 text-base font-semibold tracking-tight text-foreground sm:text-lg">
                 {locale === "ar" ? `${stats.completion}% من مهامك مكتملة` : `${stats.completion}% of your work is complete`}
               </p>
               <p className="mt-1 text-[12px] text-muted-foreground">
                 {locale === "ar"
-                  ? `${stats.submitted} من ${items.length} مهام تم تسليمها · ${stats.open} ما زالت مفتوحة`
+                  ? `${stats.submitted} من ${items.length} تم تسليمها · ${stats.open} ما زالت مفتوحة`
                   : `${stats.submitted} of ${items.length} submitted · ${stats.open} still open`}
               </p>
             </div>
-            <div className="w-full sm:max-w-xs">
+            <div className="w-full md:max-w-xs">
               <Progress value={stats.completion} tone={stats.completion === 100 ? "success" : "secondary"} size="lg" showValue />
             </div>
           </CardContent>
         </Card>
 
         <Card className={nextUp ? "border-secondary/25 bg-secondary/[0.03]" : ""}>
-          <CardContent className="flex items-start gap-4 p-5">
-            <span className={cn("mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", nextUp ? "bg-secondary/10 text-secondary" : "bg-success-soft text-success")}>
-              <Icon name={nextUp ? "timer" : "check-circle"} size={18} />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                {locale === "ar" ? "المهمة التالية" : "Up next"}
-              </p>
-              {nextUp ? (
-                <>
-                  <p className="mt-1 truncate text-[13px] font-semibold text-foreground">{nextUp.title}</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground">
-                    {nextUp.code} · <span className={cn("font-medium", dueMeta(nextUp.due).hours <= 24 ? "text-warning" : "text-foreground")}>{dueLabel(nextUp.due, locale)}</span>
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="mt-1 text-[13px] font-medium text-foreground">{locale === "ar" ? "أنت على المسار الصحيح" : "You're all caught up"}</p>
-                  <p className="mt-1 text-[11px] text-muted-foreground">{locale === "ar" ? "لا توجد مهام مفتوحة في الوقت الحالي." : "No open assignments right now."}</p>
-                </>
-              )}
+          <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start">
+            <div className="flex min-w-0 items-start gap-4">
+              <span className={cn("mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", nextUp ? "bg-secondary/10 text-secondary" : "bg-success-soft text-success")}>
+                <Icon name={nextUp ? "timer" : "check-circle"} size={18} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                  {locale === "ar" ? "المهمة التالية" : "Up next"}
+                </p>
+                {nextUp ? (
+                  <>
+                    <p className="mt-1 break-words text-[13px] font-semibold text-foreground sm:truncate">{nextUp.title}</p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      {nextUp.code} · <span className={cn("font-medium", dueMeta(nextUp.due).hours <= 24 ? "text-warning" : "text-foreground")}>{dueLabel(nextUp.due, locale)}</span>
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-1 text-[13px] font-medium text-foreground">{locale === "ar" ? "أنت على موعد مع كل شيء" : "You're all caught up"}</p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">{locale === "ar" ? "لا توجد مهام مفتوحة في الوقت الحالي." : "No open assignments right now."}</p>
+                  </>
+                )}
+              </div>
             </div>
             {nextUp ? (
-              <Button size="sm" className="ms-auto shrink-0" onClick={() => openAttempt(nextUp)}>
-                {nextUp.status === "inProgress" ? (locale === "ar" ? "متابعة العمل" : "Continue work") : (locale === "ar" ? "ابدأ الواجب" : "Start assignment")}
+              <Button size="sm" className="w-full shrink-0 sm:ms-auto sm:w-auto" onClick={() => openAttempt(nextUp)}>
+                {nextUp.status === "inProgress" ? (locale === "ar" ? "متابعة الحل" : "Continue work") : (locale === "ar" ? "ابدأ التكليف" : "Start assignment")}
               </Button>
             ) : null}
           </CardContent>
         </Card>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-card lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label={t("common.filter")}>
+      <div className="flex flex-col gap-3 rounded-card border border-border bg-surface p-3 shadow-card sm:p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={t("common.filter")}>
           {(["all", "open", "submitted", "graded", "overdue"] as const).map((value) => {
             const count =
               value === "all"
@@ -247,7 +249,7 @@ export default function StudentAssignmentsPage() {
                 type="button"
                 onClick={() => setFilter(value)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                  "shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-medium transition-colors sm:px-3.5 sm:py-1.5 sm:text-xs",
                   filter === value
                     ? "border-primary bg-primary text-on-primary"
                     : "border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -300,38 +302,40 @@ export default function StudentAssignmentsPage() {
             return (
               <Card key={assignment.id} className={cn("overflow-hidden", urgent && "ring-1 ring-warning/20")}>
                 <div className={cn("h-1 w-full", pastDue ? "bg-error" : urgent ? "bg-warning" : isOpen(assignment.status) ? "bg-secondary" : assignment.status === "graded" ? "bg-success" : "bg-border")} aria-hidden="true" />
-                <CardHeader className="items-start gap-4">
-                  <div className="min-w-0">
+                <CardHeader className="flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:gap-4">
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={assignment.kind === "quiz" ? "info" : "accent"}>
-                        {assignment.kind === "quiz" ? (locale === "ar" ? "اختبار قصير" : "Quiz") : locale === "ar" ? "واجب" : "Assignment"}
+                        {assignment.kind === "quiz" ? (locale === "ar" ? "?????? ????" : "Quiz") : locale === "ar" ? "?????" : "Assignment"}
                       </Badge>
                       <StatusBadge status={assignment.status} />
                       {urgent ? <Badge tone="warning" dot>{t("ui.dueSoon")}</Badge> : null}
                     </div>
-                    <CardTitle className="mt-3 text-base">{assignment.title}</CardTitle>
-                    <CardDescription className="mt-1">
-                      {assignment.code} · {assignment.course}
+                    <CardTitle className="mt-3 text-[15px] leading-snug sm:text-base">{assignment.title}</CardTitle>
+                    <CardDescription className="mt-1 break-words">
+                      {assignment.code} ? {assignment.course}
                     </CardDescription>
                   </div>
-                  <div className="shrink-0 rounded-lg border border-border bg-surface-muted/60 px-3 py-2 text-end">
-                    <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                      {assignment.status === "graded" && assignment.score !== undefined ? t("ui.assignmentScore") : t("ui.totalPoints")}
-                    </p>
-                    <p className="numeric mt-0.5 text-lg font-semibold text-foreground">
-                      {assignment.status === "graded" && assignment.score !== undefined ? `${assignment.score}/${assignment.totalPoints}` : assignment.totalPoints}
-                    </p>
-                    {scorePct !== null ? <p className="numeric text-[10px] text-muted-foreground">{scorePct}%</p> : null}
+                  <div className="flex shrink-0 items-center justify-between gap-3 rounded-lg border border-border bg-surface-muted/60 px-3 py-2 sm:block sm:text-end">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                        {assignment.status === "graded" && assignment.score !== undefined ? t("ui.assignmentScore") : t("ui.totalPoints")}
+                      </p>
+                      <p className="numeric mt-0.5 text-lg font-semibold leading-none text-foreground">
+                        {assignment.status === "graded" && assignment.score !== undefined ? `${assignment.score}/${assignment.totalPoints}` : assignment.totalPoints}
+                      </p>
+                    </div>
+                    {scorePct !== null ? <p className="numeric text-[11px] font-medium text-muted-foreground sm:mt-0.5 sm:text-[10px]">{scorePct}%</p> : null}
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid gap-3 text-[11px] text-muted-foreground sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 text-[11px] text-muted-foreground min-[420px]:grid-cols-3 sm:gap-3">
                     <Meta icon="calendar" label={t("ui.dueDate")} value={formatDateTime(assignment.due, locale)} />
                     <Meta icon="clock" label={t("ui.timeLimit")} value={`${assignment.durationMinutes} ${t("common.minutes")}`} />
                     <Meta icon="clipboard-list" label={t("ui.questionsCount")} value={String(assignment.questions.length)} />
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 rounded-lg bg-surface-muted/40 px-3 py-2 text-[11px]">
+                  <div className="flex flex-col gap-1.5 rounded-lg bg-surface-muted/40 px-3 py-2 text-[11px] sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                     <span className={cn("font-medium", pastDue ? "text-error" : urgent ? "text-warning" : "text-muted-foreground")}>
                       {isOpen(assignment.status) || assignment.status === "overdue" ? dueLabel(assignment.due, locale) : t(`common.${assignment.status}`)}
                     </span>
@@ -358,15 +362,16 @@ export default function StudentAssignmentsPage() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-4">
+                  <div className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-end">
                     {isOpen(assignment.status) ? (
-                      <p className="me-auto text-[10px] text-muted-foreground">
+                      <p className="text-[10px] text-muted-foreground sm:me-auto">
                         {assignment.questions.filter((q) => answers[q.id] !== undefined).length}/{assignment.questions.length} {t("common.completed").toLowerCase()}
                       </p>
                     ) : null}
                     <Button
                       variant={isOpen(assignment.status) ? "primary" : "secondary"}
                       size="sm"
+                      className="w-full sm:w-auto"
                       onClick={() => {
                         if (assignment.status === "graded" || assignment.status === "submitted" || assignment.status === "overdue") {
                           setReviewId(assignment.id);
@@ -399,21 +404,23 @@ export default function StudentAssignmentsPage() {
         size="lg"
         footer={
           active ? (
-            <>
-              <div className="me-auto text-[11px] text-muted-foreground">
+            <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="text-[11px] text-muted-foreground sm:me-auto">
                 <span className="numeric font-medium text-foreground">
                   {active.questions.filter((q) => answers[q.id] !== undefined).length}
                 </span>
                 /{active.questions.length} {t("common.completed").toLowerCase()}
               </div>
-              <Button variant="secondary" onClick={() => setActiveId(null)}>
-                {locale === "ar" ? "إلغاء" : "Cancel"}
-              </Button>
-              <Button onClick={submitAttempt}>
-                <Icon name="check-circle" size={15} />
-                {locale === "ar" ? "إرسال الإجابات" : "Submit answers"}
-              </Button>
-            </>
+              <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                <Button variant="secondary" className="w-full sm:w-auto" onClick={() => setActiveId(null)}>
+                  {t("common.cancel")}
+                </Button>
+                <Button className="w-full sm:w-auto" onClick={submitAttempt}>
+                  <Icon name="check-circle" size={15} />
+                  {t("common.submit")}
+                </Button>
+              </div>
+            </div>
           ) : undefined
         }
       >
@@ -500,7 +507,7 @@ export default function StudentAssignmentsPage() {
       >
         {review ? (
           <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 sm:gap-3">
               <ResultPill label={t("common.status")} value={t(`common.${review.status}`)} />
               <ResultPill
                 label={t("ui.assignmentScore")}
@@ -593,14 +600,14 @@ function StatBlock({
   } as const;
   return (
     <Card>
-      <CardContent className="flex items-center gap-4 p-4">
-        <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", tones[tone])}>
+      <CardContent className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
+        <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11", tones[tone])}>
           <Icon name={icon} size={20} />
         </span>
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</p>
-          <p className="numeric mt-0.5 text-2xl font-semibold tracking-tight text-foreground">{value}</p>
-          <p className="text-[10px] text-muted-foreground">{hint}</p>
+          <p className="truncate text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground sm:text-[11px]">{label}</p>
+          <p className="numeric mt-0.5 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{value}</p>
+          <p className="truncate text-[10px] text-muted-foreground">{hint}</p>
         </div>
       </CardContent>
     </Card>
@@ -609,12 +616,12 @@ function StatBlock({
 
 function Meta({ icon, label, value }: { icon: "calendar" | "clock" | "clipboard-list"; label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-border bg-surface-muted/40 px-3 py-2.5">
+    <div className="rounded-lg border border-border bg-surface-muted/40 px-2.5 py-2 sm:px-3 sm:py-2.5">
       <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-        <Icon name={icon} size={12} />
-        {label}
+        <Icon name={icon} size={12} className="shrink-0" />
+        <span className="truncate">{label}</span>
       </div>
-      <p className="mt-1 font-medium text-foreground">{value}</p>
+      <p className="mt-1 break-words text-[11px] font-medium text-foreground sm:text-[12px]">{value}</p>
     </div>
   );
 }
